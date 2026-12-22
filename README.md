@@ -1,14 +1,14 @@
 # ErgoAstra
 
+**English** | [简体中文](README.zh-CN.md)
+
 > **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
->
-> **射频性能：尚未验证射频性能是否符合预期。** 暂不对通信距离、时延、吞吐量或可靠性作出承诺。
 
 **Two split keyboards, three connection modes, one question: did the host receive the key you pressed?**
 
-[中文介绍](README.zh-CN.md) · [Credits & licenses](CREDITS.md) · [Contributing](CONTRIBUTING.md)
+[Credits & licenses](CREDITS.md)
 
-ErgoAstra is an independent keyboard project built on ZMK and Zephyr. It connects two programmable halves over USB, Bluetooth LE or a dedicated 2.4 GHz link. The public repositories let you inspect the firmware state machines, explore keymap editing and inspect the update planner on a laptop.
+ErgoAstra is an independent keyboard project built on ZMK and Zephyr. It connects two programmable halves over USB, Bluetooth LE or a dedicated 2.4 GHz link. The public repositories let you inspect the firmware state machines, explore keymap editing and follow the update planner on a laptop.
 
 | Explore | Product behavior |
 |---|---|
@@ -16,7 +16,7 @@ ErgoAstra is an independent keyboard project built on ZMK and Zephyr. It connect
 | [Studio+ core](https://github.com/c1od25/ErgoAstra-Studio-Core) · JavaScript | Check for conflicting edits before writing a keymap |
 | [UF2 updater](https://github.com/c1od25/ErgoAstra-UF2) · Rust | Match images to devices and verify identity on reconnect |
 
-### Follow a keypress
+## Follow a keypress
 
 ```mermaid
 flowchart LR
@@ -37,8 +37,10 @@ In receiver mode, the host sees a single keyboard. In dual USB mode each half pr
 | EA3 | nRF52840 with external nRF24L01 | ESP32-S3 with LVGL display |
 | EAair | nice!nano v2 with onboard radio | nice!nano v2, headless |
 
-### Scope
+## Scope
 
 These are source snapshots for development and review. The public set includes selected external modules, editor logic and the updater. Full board builds, modified ZMK core, graphical editor, lab infrastructure and flashable images are outside this snapshot. Radio reliability remains under evaluation. There is no production release or official ZMK affiliation.
 
 Original material in this repository: [MIT](LICENSE). See [credits](CREDITS.md) for upstream boundaries and separate license terms.
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

@@ -1,28 +1,46 @@
 # ErgoAstra · 分体键盘系统
 
-> **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
->
+[English](README.md) | **简体中文**
+
 > **射频性能：尚未验证射频性能是否符合预期。** 暂不对通信距离、时延、吞吐量或可靠性作出承诺。
 
-[English](README.md) · [上游与致谢](CREDITS.md)
+**两款分体键盘，三种连接模式。按下一个键后，主机会收到什么？**
 
-左手按住切层键，右手敲下一个键，再切换输出模式。主机收到的是什么？如果一侧在松手前断线，另一侧怎样恢复？ErgoAstra 用两款分体键盘研究这些问题，覆盖从按键事件到主机 HID 报告、改键和固件更新的完整流程。
+[致谢与许可](CREDITS.zh-CN.md)
+
+ErgoAstra 是基于 ZMK 与 Zephyr 独立开发的键盘项目。两个可编程半区支持 USB、低功耗蓝牙和专用 2.4 GHz 链路。通过公开源码，你可以在电脑上了解固件状态机、键位编辑和更新计划的实现。
+
+| 源码入口 | 功能 |
+|---|---|
+| [固件模块](https://github.com/c1od25/ErgoAstra-Modules/blob/main/README.zh-CN.md) · C | 切换传输方式，在两个半区间同步图层状态 |
+| [Studio+ 核心](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) · JavaScript | 写入键图前检测编辑冲突 |
+| [UF2 更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md) · Rust | 匹配镜像与设备，重连后核对身份 |
+
+## 一次按键的传输路径
+
+```mermaid
+flowchart LR
+  L[左半区] -->|按键位置变化| R[2.4 GHz 接收器]
+  H[右半区] -->|按键位置变化| R
+  R --> K[查询图层与键位绑定]
+  K -->|USB HID| P[主机]
+  L -. USB 直连 .-> P
+  H -. USB 直连 .-> P
+  S[Studio+] <-->|串口 RPC| R
+  U[更新器] -->|设备身份与 UF2| R
+```
+
+在接收器模式下，主机识别到一把键盘。双 USB 模式下，两个半区分别发送报告。如果一侧按住按键时另一侧切换图层，切换输出路径后仍须保证按下和释放事件相互对应。图中展示接收器和 USB 直连路径，低功耗蓝牙是独立的传输方式。
 
 | 设备 | 半区 | 接收器 |
 |---|---|---|
-| EA3 | nRF52840 + 外置 nRF24L01 | ESP32-S3 + LVGL 屏幕 |
-| EAair | nice!nano v2 片上无线电 | nice!nano v2 无屏 |
+| EA3 | nRF52840 外接 nRF24L01 | ESP32-S3，配备 LVGL 屏幕 |
+| EAair | nice!nano v2，使用片上无线电 | nice!nano v2，无屏幕 |
 
-系统支持 USB、BLE 和专用 2.4 GHz 链路。接收器模式下，左右半区上报按键位置，由接收器结合图层生成 HID 报告。双 USB 模式下两半独立输出，跨侧组合键的语义也随之变化。
+## 公开范围
 
-## 产品源码
+本次源码快照供开发和审阅，包含部分外部模块、编辑器逻辑和更新器。未公开完整板级构建、修改后的 ZMK 核心、图形编辑器、内部台架或可刷写镜像。无线可靠性仍在评估中。项目尚未发布生产版本，与 ZMK 官方无隶属关系。
 
-- [固件模块 · C](https://github.com/c1od25/ErgoAstra-Modules)：三模切换、图层同步、按键传输与恢复。
-- [Studio+ 核心 · JavaScript](https://github.com/c1od25/ErgoAstra-Studio-Core)：串口分帧、键位编辑与保存冲突处理。
-- [更新器 · Rust](https://github.com/c1od25/ErgoAstra-UF2)：UF2 身份解析、设备匹配与更新恢复。
+本仓原创内容采用 [MIT 许可](LICENSE)。上游来源与各项许可条款见[致谢](CREDITS.zh-CN.md)。
 
-## 项目边界
-
-ZMK 和 Zephyr 提供键盘固件与实时系统基础。本项目的公开代码集中在外部模块、配置工具核心与更新器。完整板级构建、核心分支、图形界面、内部台架和可刷写固件未随此次源码快照发布。项目独立维护，未获 ZMK 官方背书。
-
-欢迎提交可复现的最小用例，提交前请阅读[贡献规则](CONTRIBUTING.md)与[安全说明](SECURITY.md)。
+[贡献指南](CONTRIBUTING.zh-CN.md) · [安全政策](SECURITY.zh-CN.md)

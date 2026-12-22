@@ -1,4 +1,6 @@
-# Credits, references and distribution boundaries · 来源与致谢
+# Credits, references and distribution boundaries
+
+**English** | [简体中文](CREDITS.zh-CN.md)
 
 Thank you to the maintainers, hardware designers and documentation writers behind these projects. The links distinguish shipped material from dependencies, design references and tools used elsewhere in the wider project. No endorsement is implied.
 
@@ -18,5 +20,4 @@ Thank you to the maintainers, hardware designers and documentation writers behin
 ## Separate licensing
 
 The wider project has an experimental adapter for [nRF24/RF24](https://github.com/nRF24/RF24/tree/v1.6.2) (GPL-2.0). That adapter, the driver and linked firmware are **excluded**. The published radio interface is a separate MIT-marked header. These repositories make no claim that historical work is certified for upstream contribution. Check each component's local notices before reuse.
-
-如发现遗漏，请提交来源链接、作者、受影响路径和许可信息，便于核对署名。引用外部项目不代表取得其代码、字体、商标或硬件设计的再授权。
+If a credit is missing, please share the source URL, author, affected path and license. A reference does not grant permission to redistribute third-party code, fonts, trademarks or hardware designs.
