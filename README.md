@@ -42,6 +42,8 @@ In receiver mode, the host sees a single keyboard. In dual USB mode each half pr
 | EA3 | nRF52840 with external nRF24L01 | ESP32-S3 with LVGL display |
 | EAair | nice!nano v2 with onboard radio | nice!nano v2, headless |
 
+**PCB design files:** The editable PCB source files for EA3 and EAair are not yet public. We will publish each design once it is complete.
+
 ## Scope
 
 These are source snapshots for development and review. The public set includes ZMK changes, both product configurations, selected external modules, editor logic and the updater. Full board builds, graphical editor, lab infrastructure and flashable images are outside this snapshot. Radio reliability remains under evaluation. There is no production release or official ZMK affiliation.
