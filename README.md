@@ -9,12 +9,14 @@
 
 **Two split keyboards, three connection modes, one question: did the host receive the key you pressed?**
 
-[Credits & licenses](CREDITS.md)
+[Contributor setup](DEVELOPMENT.md) · [Credits & licenses](CREDITS.md)
 
 ErgoAstra is an independent keyboard project built on ZMK and Zephyr. It connects two programmable halves over USB, Bluetooth LE or a dedicated 2.4 GHz link. The public repositories let you inspect the firmware state machines, explore keymap editing and follow the update planner on a laptop.
 
 | Explore | Product behavior |
 |---|---|
+| [ZMK core](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · C | Split roles, matrix scanning, USB HID and Studio RPC |
+| [EA3](https://github.com/c1od25/ErgoAstra-EA3) · [EAair](https://github.com/c1od25/ErgoAstra-EAair) | Board configurations, keymaps and receivers |
 | [Firmware modules](https://github.com/c1od25/ErgoAstra-Modules) · C | Switch transports and synchronize layer state across halves |
 | [Studio+ core](https://github.com/c1od25/ErgoAstra-Studio-Core) · JavaScript | Check for conflicting edits before writing a keymap |
 | [UF2 updater](https://github.com/c1od25/ErgoAstra-UF2) · Rust | Match images to devices and verify identity on reconnect |
@@ -42,7 +44,7 @@ In receiver mode, the host sees a single keyboard. In dual USB mode each half pr
 
 ## Scope
 
-These are source snapshots for development and review. The public set includes selected external modules, editor logic and the updater. Full board builds, modified ZMK core, graphical editor, lab infrastructure and flashable images are outside this snapshot. Radio reliability remains under evaluation. There is no production release or official ZMK affiliation.
+These are source snapshots for development and review. The public set includes ZMK changes, both product configurations, selected external modules, editor logic and the updater. Full board builds, graphical editor, lab infrastructure and flashable images are outside this snapshot. Radio reliability remains under evaluation. There is no production release or official ZMK affiliation.
 
 Original material in this repository: [MIT](LICENSE). See [credits](CREDITS.md) for upstream boundaries and separate license terms.
 

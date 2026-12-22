@@ -9,12 +9,14 @@
 
 **两款分体键盘，三种连接模式。按下一个键后，主机会收到什么？**
 
-[致谢与许可](CREDITS.zh-CN.md)
+[贡献者环境搭建](DEVELOPMENT.zh-CN.md) · [致谢与许可](CREDITS.zh-CN.md)
 
 ErgoAstra 是基于 ZMK 与 Zephyr 独立开发的键盘项目。两个可编程半区支持 USB、低功耗蓝牙和专用 2.4 GHz 链路。通过公开源码，你可以在电脑上了解固件状态机、键位编辑和更新计划的实现。
 
 | 源码入口 | 功能 |
 |---|---|
+| [ZMK 核心](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · C | 分体角色、矩阵扫描、USB HID 与 Studio RPC |
+| [EA3](https://github.com/c1od25/ErgoAstra-EA3/blob/main/README.zh-CN.md) · [EAair](https://github.com/c1od25/ErgoAstra-EAair/blob/main/README.zh-CN.md) | 板级配置、左右半区键图与接收器 |
 | [固件模块](https://github.com/c1od25/ErgoAstra-Modules/blob/main/README.zh-CN.md) · C | 切换传输方式，在两个半区间同步图层状态 |
 | [Studio+ 核心](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) · JavaScript | 写入键图前检测编辑冲突 |
 | [UF2 更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md) · Rust | 匹配镜像与设备，重连后核对身份 |
@@ -42,7 +44,7 @@ flowchart LR
 
 ## 公开范围
 
-本次源码快照供开发和审阅，包含部分外部模块、编辑器逻辑和更新器。未公开完整板级构建、修改后的 ZMK 核心、图形编辑器、内部台架或可刷写镜像。无线可靠性仍在评估中。项目尚未发布生产版本，与 ZMK 官方无隶属关系。
+本次源码快照供开发和审阅，包含 ZMK 核心改动、两款产品配置、部分外部模块、编辑器逻辑和更新器。未公开完整板级构建、图形编辑器、内部台架或可刷写镜像。无线可靠性仍在评估中。项目尚未发布生产版本，与 ZMK 官方无隶属关系。
 
 本仓原创内容采用 [MIT 许可](LICENSE)。上游来源与各项许可条款见[致谢](CREDITS.zh-CN.md)。
 
