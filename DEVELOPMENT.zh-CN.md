@@ -9,6 +9,32 @@
 
 [项目主页](README.zh-CN.md) · [ZMK 核心改动](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · [贡献规则](CONTRIBUTING.zh-CN.md)
 
+## 构建三端应用镜像
+
+从空目录开始。使用 x86-64 Linux 或 WSL2 的 Linux 文件系统，安装 Bash、Git、Python 3.10 及以上版本、`flock`（util-linux），确保当前用户能访问运行中的 Docker Engine。EA3 还需 curl、tar、xz 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。预留数 GB 磁盘空间，确保可访问 GitHub、Docker Hub 和 PyPI。无需私有仓库、现成的 west 工作区或实物设备。
+
+任选**一款**产品。构建 EAair 时，将下方两处 `ErgoAstra-EA3` 替换成 `ErgoAstra-EAair`。仅在初始化新套件时运行 `--init-key`。已有密钥请跳过这一行，脚本会拒绝覆盖。
+
+```sh
+git clone https://github.com/c1od25/ErgoAstra-EA3.git
+cd ErgoAstra-EA3
+./scripts/build.sh --init-key
+./scripts/build.sh
+```
+
+最后一行会打印输出目录。成功后，同一个 `build/images-*/` 目录下应有 `left.uf2`、`right.uf2` 和 `dongle.uf2`。失败时目录可能残留部分镜像，请仅使用同一次成功构建的完整套件。单独重建时，可向同一脚本传入 `left`、`right` 或 `dongle`。默认目标如下：
+
+| 产品 | 左右半区 | 接收器 |
+|---|---|---|
+| EA3 | nice!nano v2，外置 nRF24L01 | 带屏 ESP32-S3 N16R8，适用于 `0x10000` OTA 分区的 TinyUF2 应用 |
+| EAair | nice!nano v2，Nordic ESB | 无屏 nice!nano v2 |
+
+**保管好套件密钥。** 两款产品分别生成随机密钥，保存在 `~/.local/share/ergoastra/<product>/<kit>/eap4_root.h`。默认套件名为 `ea3_mk1` 和 `eaair_mk1`。第二套 EA3 可在初始化和构建两条命令中都加上 `--kit ea3_mk2`。请安全备份，三端与后续构建均复用同一密钥。不要分享头文件、构建目录或固件镜像。新密钥无法匹配原有设备。
+
+脚本按 `config/west.yml` 拉取指定版本的共享模块。[依赖清单](https://github.com/c1od25/ErgoAstra-Modules/blob/main/scripts/deps.json)独立于下方可选的 west 工作区，固定构建依赖版本。EAair 另用 `scripts/ea3.rev` 固定共用的 Studio 源码。下载完成后在 Docker 内离线编译。缓存不一致时，移走 `build/` 后重新构建，无需再次运行 `--init-key`。每次生成的构建 ID 会变化。
+
+**仅供本地构建。** 脚本只生成应用镜像，不安装引导程序、不配置分区、不重置设置、不刷机。请单独确认板型与引导程序。复用前请查阅[许可限制](CREDITS.zh-CN.md)，尤其注意 EA3 的 RF24 和 EAair 的 Nordic 组件。下文是无需密钥的可选源码检查步骤。
+
 ## 1. 获取两款键盘的键图
 
 请在现有 west 工作区以外的新目录操作。在 Ubuntu 或 WSL2 上安装 Git 和 Clang（`sudo apt install git clang`），使用兼容 POSIX 的命令行。展开两款键图需要 Zephyr 头文件，无需硬件、无线密钥、Zephyr SDK 或私有账号。
@@ -21,7 +47,7 @@ git clone https://github.com/c1od25/ErgoAstra-EAair.git
 git clone --single-branch --branch ergoastra/product https://github.com/c1od25/zmk.git
 git -C zmk switch --detach ba0a116021418f2bb33be05d67c8152706ea2fea
 git clone https://github.com/c1od25/ErgoAstra-Modules.git
-git -C ErgoAstra-Modules switch --detach 6a18ade1721ab96900691b3de3b9d73c7f9ea33c
+git -C ErgoAstra-Modules switch --detach 81303cbac69f8e95fe3f608b015fe45f2699e223
 git clone --depth 1 --branch v4.1.0+zmk-fixes https://github.com/zmkfirmware/zephyr.git
 git -C zephyr rev-parse HEAD
 ```
@@ -67,9 +93,6 @@ west list zmk ErgoAstra-Modules zephyr
 
 ## 4. 集成边界
 
-- [EA3](https://github.com/c1od25/ErgoAstra-EA3/blob/main/README.zh-CN.md)：从 `boards/shields/ea3_rf24_v1` 和 `ports/esp32s3` 开始。完整无线后端、显示栈、USB 与启动补丁未随仓分发。
-- [EAair](https://github.com/c1od25/ErgoAstra-EAair/blob/main/README.zh-CN.md)：从 `boards/shields/ergoastra_v1_ble` 和 `config/ergoastra-led` 开始。完整 ESB 集成及 Nordic SDK 适配未随仓分发。
-- 公开源码尚不能构建完整三端固件。本指南无需密钥。请勿将本地套件头文件、凭据和生成的镜像提交到版本库，不要混用无线配置或刷入不完整的产物。
 - [Studio+](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) 可直接阅读 JavaScript 模块，浏览器状态管理依赖 `window`。[Rust 更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md)可在仓库内执行 `cargo check --locked`。访问设备需要 Windows x64。
 
 请遵守 [ZMK 洁净室开发要求](https://zmk.dev/docs/development/contributing/clean-room)，硬件相关代码放在外部模块。向文件所在仓库提交改动，核心分支选择本项目派生仓的 `ergoastra/product`，产品仓选择 `main`。

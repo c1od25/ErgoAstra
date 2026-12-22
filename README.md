@@ -46,7 +46,7 @@ In receiver mode, the host sees a single keyboard. In dual USB mode each half pr
 
 ## Scope
 
-These are source snapshots for development and review. The public set includes ZMK changes, both product configurations, selected external modules, editor logic and the updater. Full board builds, graphical editor, lab infrastructure and flashable images are outside this snapshot. Radio reliability remains under evaluation. There is no production release or official ZMK affiliation.
+[Build the firmware locally](DEVELOPMENT.md) from either product repository. Each produces three UF2 application images: left, right and receiver. EA3 targets the ESP32-S3 display receiver; EAair targets a headless nice!nano v2. Build success does not establish hardware compatibility or RF performance. The graphical editor, lab infrastructure, device keys and firmware binaries are not distributed. There is no production release or official ZMK affiliation.
 
 Original material in this repository: [MIT](LICENSE). See [credits](CREDITS.md) for upstream boundaries and separate license terms.
 

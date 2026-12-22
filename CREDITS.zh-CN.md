@@ -12,16 +12,16 @@
 - [ZMK 贡献者](https://github.com/zmkfirmware/zmk)：键盘事件、行为、分体架构、HID 与 Studio RPC。相关模块保留了 MIT 许可声明。参见[洁净室贡献规则](https://zmk.dev/docs/development/contributing/clean-room)。
 - [Zephyr 项目](https://github.com/zephyrproject-rtos/zephyr)：实时操作系统、设备树、驱动与构建系统。ESP 平台使用 [Espressif 硬件抽象层](https://github.com/zephyrproject-rtos/hal_espressif)。两者均为外部依赖。
 - [ZMK Studio](https://github.com/zmkfirmware/zmk-studio) 与 [Studio 消息定义](https://github.com/zmkfirmware/zmk-studio-messages)：编辑器及协议参考。Studio 核心仓保留了上游 Apache-2.0 许可证和 NOTICE 声明。消息定义由独立仓库维护，采用 MIT 许可。
-- [Nordic Semiconductor](https://docs.nordicsemi.com/bundle/nRF24L01P_PS_v1.0)：nRF24L01+ 寄存器与数据包规范。外部构建参考了 [Nordic ESB](https://github.com/nrfconnect/sdk-nrf/tree/ba167d9f3db4abbdc9b67887ca3ea66c64f2d956/subsys/esb)、[nrfxlib](https://github.com/nrfconnect/sdk-nrfxlib)、[badjeff 的 SDK 兼容性工作](https://github.com/badjeff/sdk-nrf)及 [NCSDK-41357](https://github.com/nrfconnect/sdk-nrf/commit/b5a54f9cba3603a3b677e0d0e05f71362a61341b)。公开版本不含 SDK 及其补丁。
+- [Nordic Semiconductor](https://docs.nordicsemi.com/bundle/nRF24L01P_PS_v1.0)：nRF24L01+ 寄存器与数据包规范。外部构建参考了 [Nordic ESB](https://github.com/nrfconnect/sdk-nrf/tree/ba167d9f3db4abbdc9b67887ca3ea66c64f2d956/subsys/esb)、[nrfxlib](https://github.com/nrfconnect/sdk-nrfxlib)、[badjeff 的 SDK 兼容性工作](https://github.com/badjeff/sdk-nrf)及 [NCSDK-41357](https://github.com/nrfconnect/sdk-nrf/commit/b5a54f9cba3603a3b677e0d0e05f71362a61341b)。EAair 构建时下载 SDK，在本地应用 ESB 兼容性修改，按 Nordic 许可仅用于 Nordic 芯片。
 - [Mbed TLS](https://github.com/Mbed-TLS/mbedtls)：外部密码库。[TinyUF2](https://github.com/adafruit/tinyuf2) 与 [UF2](https://github.com/microsoft/uf2)：引导程序与文件格式。
 
 ## 显示、工业设计与工具
 
-- [janpfischer / zmk-dongle-screen](https://github.com/janpfischer/zmk-dongle-screen) 是上游屏幕项目；[LVGL](https://github.com/lvgl/lvgl) 提供嵌入式界面工具；[carrefinho / Prospector](https://github.com/carrefinho/prospector) 提供外壳与安装设计参考。本次未分发这些资源。
+- [janpfischer / zmk-dongle-screen](https://github.com/janpfischer/zmk-dongle-screen) 是上游屏幕项目；[LVGL](https://github.com/lvgl/lvgl) 提供嵌入式界面工具；[carrefinho / Prospector](https://github.com/carrefinho/prospector) 提供外壳与安装设计参考。EA3 包含改编的 YADS 显示模块以及 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) 和 [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 字形子集，详见[字体声明](https://github.com/c1od25/ErgoAstra-EA3/tree/main/modules/dongle-screen/ui/src/fonts)。
 - [FigCraft](https://github.com/storytold/figcraft)、[Material Design](https://m3.material.io/)、[Beer CSS](https://github.com/beercss/beercss)、[Cascadia Code](https://github.com/microsoft/cascadia-code)、[Simple Icons](https://github.com/simple-icons/simple-icons) 和 [Web 界面指南](https://github.com/vercel-labs/web-interface-guidelines)：界面及内部工具的设计、素材与审查参考。本仓库不分发字体或品牌图标包。
 
 ## 独立许可
 
-项目另有适用于 [nRF24/RF24](https://github.com/nRF24/RF24/tree/v1.6.2)（GPL-2.0）的实验性适配层。**此次未分发该适配层、驱动或链接了该驱动的固件。** 已公开的无线接口是单独标注 MIT 许可的头文件。历史代码能否贡献给上游尚未经认证。复用前请查阅各组件的许可声明。
+EA3 的 [RF24 适配层](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/wireless/rf24)采用 GPL-2.0-only，独立于 ZMK 派生仓。构建时另行下载 [nRF24/RF24](https://github.com/nRF24/RF24/tree/v1.6.2)。分开下载不能解决链接产物的许可限制，包括 GPL-2.0-only 与 Apache-2.0 的兼容性问题。仅供本地构建，不分发链接后的镜像。历史代码能否贡献给上游尚未经认证。
 
 如发现遗漏，请提交来源链接、作者、受影响路径和许可信息，便于核对署名。引用外部项目不代表取得其代码、字体、商标或硬件设计的再授权。

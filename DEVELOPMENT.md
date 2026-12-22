@@ -9,6 +9,32 @@
 
 [Overview](README.md) · [ZMK changes](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · [Contribution rules](CONTRIBUTING.md)
 
+## Build all three application images
+
+Start in an empty directory. Use x86-64 Linux or WSL2 with a Linux filesystem, Bash, Git, Python 3.10+, `flock` (util-linux) and a running Docker Engine accessible to your user. EA3 also needs curl, tar, xz and [uv](https://docs.astral.sh/uv/getting-started/installation/). Allow several GB of free space and network access to GitHub, Docker Hub and PyPI. No private repository, pre-existing west workspace or device is required.
+
+Choose **one** product. For EAair replace both occurrences of `ErgoAstra-EA3` with `ErgoAstra-EAair`. Run `--init-key` only for a new kit. If the key exists, skip that line. The script refuses to overwrite it.
+
+```sh
+git clone https://github.com/c1od25/ErgoAstra-EA3.git
+cd ErgoAstra-EA3
+./scripts/build.sh --init-key
+./scripts/build.sh
+```
+
+The final line prints the output directory. Expect `left.uf2`, `right.uf2` and `dongle.uf2` together under `build/images-*/`. A failed build can leave partial output. Only use a complete set from a successful run. To rebuild one role, pass `left`, `right` or `dongle` to the same script. The default targets are:
+
+| Product | Left and right | Receiver |
+|---|---|---|
+| EA3 | nice!nano v2, external nRF24L01 | ESP32-S3 N16R8 with display, TinyUF2 application for the OTA slot at `0x10000` |
+| EAair | nice!nano v2, Nordic ESB | nice!nano v2 without display |
+
+**Protect your kit.** Each product has a separate random key under `~/.local/share/ergoastra/<product>/<kit>/eap4_root.h`. The default kits are `ea3_mk1` and `eaair_mk1`. For a second EA3, add `--kit ea3_mk2` to both initialization and build commands. Keep a secure backup. Reuse the same key for all three devices and subsequent builds. Never share headers, build directories or firmware images. A new key will not match existing devices.
+
+The script fetches the module revision from `config/west.yml`. Its [dependency lock](https://github.com/c1od25/ErgoAstra-Modules/blob/main/scripts/deps.json) pins the build dependencies separately from the optional west workspace below. EAair also pins shared Studio sources in `scripts/ea3.rev`. Compilation runs offline in Docker after downloads. To clear an inconsistent cache, move `build/` aside and rebuild without `--init-key`. Generated build IDs vary.
+
+**Local builds only.** These are application images. They do not install a bootloader, provision partitions, reset settings or flash devices. Confirm the board and bootloader independently. Review [license restrictions](CREDITS.md) before reuse, especially RF24 on EA3 and Nordic components on EAair. The next sections describe optional source inspection without keys.
+
 ## 1. Open both keymaps
 
 Start in a new directory outside any west workspace. On Ubuntu or WSL2, install Git and Clang (`sudo apt install git clang`). The following commands use a POSIX shell. You can expand both keymaps without hardware, a radio key, a Zephyr SDK or a private account. Zephyr headers are required.
@@ -21,7 +47,7 @@ git clone https://github.com/c1od25/ErgoAstra-EAair.git
 git clone --single-branch --branch ergoastra/product https://github.com/c1od25/zmk.git
 git -C zmk switch --detach ba0a116021418f2bb33be05d67c8152706ea2fea
 git clone https://github.com/c1od25/ErgoAstra-Modules.git
-git -C ErgoAstra-Modules switch --detach 6a18ade1721ab96900691b3de3b9d73c7f9ea33c
+git -C ErgoAstra-Modules switch --detach 81303cbac69f8e95fe3f608b015fe45f2699e223
 git clone --depth 1 --branch v4.1.0+zmk-fixes https://github.com/zmkfirmware/zephyr.git
 git -C zephyr rev-parse HEAD
 ```
@@ -67,9 +93,6 @@ west list zmk ErgoAstra-Modules zephyr
 
 ## 4. Integration boundaries
 
-- [EA3](https://github.com/c1od25/ErgoAstra-EA3): inspect `boards/shields/ea3_rf24_v1` and `ports/esp32s3`. The complete radio backend, display stack and USB/startup patches are not included.
-- [EAair](https://github.com/c1od25/ErgoAstra-EAair): inspect `boards/shields/ergoastra_v1_ble` and `config/ergoastra-led`. The full ESB integration and Nordic SDK overlay are not included.
-- The public sources do not provide a complete three-device firmware build. No key is needed for this guide. Keep local kit headers, credentials and generated images outside version control. Do not mix radio profiles or flash partial outputs.
 - For [Studio+](https://github.com/c1od25/ErgoAstra-Studio-Core), read the JavaScript modules directly; the browser store requires `window`. For the [Rust updater](https://github.com/c1od25/ErgoAstra-UF2), run `cargo check --locked` in its repository. Device access requires Windows x64.
 
 Respect [ZMK clean-room requirements](https://zmk.dev/docs/development/contributing/clean-room). Keep hardware-specific code in external modules. Submit changes to the repository that owns the files, targeting `ergoastra/product` for this fork and `main` for the product repositories.
