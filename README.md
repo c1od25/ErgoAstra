@@ -1,0 +1,44 @@
+# ErgoAstra
+
+> **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
+>
+> **射频性能：尚未验证射频性能是否符合预期。** 暂不对通信距离、时延、吞吐量或可靠性作出承诺。
+
+**Two split keyboards, three connection modes, one question: did the host receive the key you pressed?**
+
+[中文介绍](README.zh-CN.md) · [Credits & licenses](CREDITS.md) · [Contributing](CONTRIBUTING.md)
+
+ErgoAstra is an independent keyboard project built on ZMK and Zephyr. It connects two programmable halves over USB, Bluetooth LE or a dedicated 2.4 GHz link. The public repositories let you inspect the firmware state machines, explore keymap editing and inspect the update planner on a laptop.
+
+| Explore | Product behavior |
+|---|---|
+| [Firmware modules](https://github.com/c1od25/ErgoAstra-Modules) · C | Switch transports and synchronize layer state across halves |
+| [Studio+ core](https://github.com/c1od25/ErgoAstra-Studio-Core) · JavaScript | Check for conflicting edits before writing a keymap |
+| [UF2 updater](https://github.com/c1od25/ErgoAstra-UF2) · Rust | Match images to devices and verify identity on reconnect |
+
+### Follow a keypress
+
+```mermaid
+flowchart LR
+  L[Left half] -->|Position changes| R[2.4 GHz receiver]
+  H[Right half] -->|Position changes| R
+  R --> K[Layer and binding lookup]
+  K -->|USB HID| P[Host]
+  L -. Direct USB .-> P
+  H -. Direct USB .-> P
+  S[Studio+] <-->|Serial RPC| R
+  U[Updater] -->|Device identity and UF2| R
+```
+
+In receiver mode, the host sees a single keyboard. In dual USB mode each half produces its own reports. A held key on one side and a layer change on the other make route changes particularly interesting: the original press and its release must agree. The diagram shows the receiver and direct USB paths; BLE is a separate transport.
+
+| Hardware | Halves | Receiver |
+|---|---|---|
+| EA3 | nRF52840 with external nRF24L01 | ESP32-S3 with LVGL display |
+| EAair | nice!nano v2 with onboard radio | nice!nano v2, headless |
+
+### Scope
+
+These are source snapshots for development and review. The public set includes selected external modules, editor logic and the updater. Full board builds, modified ZMK core, graphical editor, lab infrastructure and flashable images are outside this snapshot. Radio reliability remains under evaluation. There is no production release or official ZMK affiliation.
+
+Original material in this repository: [MIT](LICENSE). See [credits](CREDITS.md) for upstream boundaries and separate license terms.
