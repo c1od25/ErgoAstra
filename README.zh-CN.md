@@ -42,7 +42,7 @@ flowchart LR
 | EA3 | nRF52840 外接 nRF24L01 | ESP32-S3，配备 LVGL 屏幕 |
 | EAair | nice!nano v2，使用片上无线电 | nice!nano v2，无屏幕 |
 
-**PCB 设计文件：** EA3 和 EAair 的可编辑 PCB 设计源文件目前尚未公开。我们将在各款产品的设计完善后分别公开源文件。
+**PCB 设计与外壳三维模型：** EA3 和 EAair 的可编辑源文件目前尚未公开。我们将在各项设计完善后分别公开相应的源文件。
 
 ## 公开范围
 

@@ -42,7 +42,7 @@ In receiver mode, the host sees a single keyboard. In dual USB mode each half pr
 | EA3 | nRF52840 with external nRF24L01 | ESP32-S3 with LVGL display |
 | EAair | nice!nano v2 with onboard radio | nice!nano v2, headless |
 
-**PCB design files:** The editable PCB source files for EA3 and EAair are not yet public. We will publish each design once it is complete.
+**PCB designs and 3D enclosure models:** The editable source files for EA3 and EAair are not yet public. We will publish the files for each design once it is complete.
 
 ## Scope
 
