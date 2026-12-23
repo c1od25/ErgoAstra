@@ -3,7 +3,7 @@
 **English** | [简体中文](CREDITS.zh-CN.md)
 
 > [!IMPORTANT]
-> AI models wrote all current project documentation. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
+> This project’s documentation was written with AI assistance. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
 
 Thank you to the maintainers, hardware designers and documentation writers behind these projects. The links distinguish shipped material from dependencies, design references and tools used elsewhere in the wider project. No endorsement is implied.
 

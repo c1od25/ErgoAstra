@@ -3,7 +3,7 @@
 [English](AI_DEVELOPMENT.md) | [简体中文](AI_DEVELOPMENT.zh-CN.md)
 
 > [!IMPORTANT]
-> AI models wrote all current project documentation. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
+> This project’s documentation was written with AI assistance. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
 
 You are responsible for every submitted line. Review [contribution rules](../CONTRIBUTING.md), the target repository's `AGENTS.md` and the [dependency map](ARCHITECTURE.md) before sharing context.
 

@@ -3,7 +3,7 @@
 [English](TESTING.md) | [简体中文](TESTING.zh-CN.md)
 
 > [!IMPORTANT]
-> AI models wrote all current project documentation. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
+> This project’s documentation was written with AI assistance. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
 
 Run `./scripts/test.sh` from the root of **each checkout you changed** on Linux or WSL2. The command checks only that repository. Use a current `main` checkout: older commits pinned by products can predate the tests. You do not need a kit key, Docker, a browser, a private service or a keyboard.
 
