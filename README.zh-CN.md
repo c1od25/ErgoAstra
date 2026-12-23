@@ -1,4 +1,4 @@
-# ErgoAstra · 分体键盘系统
+# ErgoAstra · 人体工学无线分体键盘
 
 [English](README.md) | **简体中文**
 
@@ -7,13 +7,42 @@
 
 > **射频性能：尚未验证射频性能是否符合预期。** 暂不对通信距离、时延、吞吐量或可靠性作出承诺。
 
-**两款分体键盘，三种连接模式。按下一个键后，主机会收到什么？**
+## 项目概述
+
+ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发的人体工学无线分体键盘。项目在 ZMK 派生版本的基础上，结合自研 PCB 和固件模块，实现了左右半区独立切换连接模式、跨半区图层同步和接收器端键位配置。
+
+目前提供 EAair 和 EA3 两套硬件方案。两者共用 EAP4 无线协议，主要区别在于 2.4 GHz 无线芯片和接收器配置。
 
 [贡献者环境搭建](DEVELOPMENT.zh-CN.md) · [致谢与许可](CREDITS.zh-CN.md)
 
-ErgoAstra 是基于 ZMK 与 Zephyr 独立开发的键盘项目。两个可编程半区支持 USB、低功耗蓝牙和专用 2.4 GHz 链路。通过公开源码，你可以在电脑上了解固件状态机、键位编辑和更新计划的实现。
+## 功能特性
 
-| 源码入口 | 功能 |
+- **分体结构**：左右半区可独立摆放，间距和角度可按使用习惯调整。
+- **三模连接**：两侧各设拨档开关，可分别选择 USB、低功耗蓝牙（BLE）或 2.4 GHz 接收器模式。
+- **键位配置**：通过 Studio+ 修改键位绑定和行为参数。接收器保存配置，并通过无线链路同步至左右半区。
+
+## 连接拓扑
+
+下表列出左右半区处于同一模式时的连接方式。
+
+| 模式 | 数据传输路径 | 主机端接口 |
+|---|---|---|
+| USB | 左右半区分别直连主机 | 两个独立的 USB HID 键盘 |
+| BLE | 右半区 → 左半区 → 主机 | 左半区作为蓝牙 HID 键盘 |
+| 2.4 GHz | 左右半区 → 接收器 → 主机 | 接收器作为单个 USB HID 键盘 |
+
+## 硬件方案
+
+| 型号 | 左右半区 | 2.4 GHz 无线接口 | 接收器 |
+|---|---|---|---|
+| [EAair](https://github.com/c1od25/ErgoAstra-EAair/blob/main/README.zh-CN.md) | nice!nano v2（nRF52840） | nRF52840 片上 RADIO，采用 Nordic ESB | nice!nano v2，无屏 |
+| [EA3](https://github.com/c1od25/ErgoAstra-EA3/blob/main/README.zh-CN.md) | nice!nano v2（nRF52840） | 外置 nRF24L01+，采用自研 C 驱动 | ESP32-S3，配备显示屏，界面基于 LVGL |
+
+两款键盘的 PCB 设计文件和外壳三维模型将在各自设计定稿后公开。
+
+## 代码仓库
+
+| 仓库 | 主要内容 |
 |---|---|
 | [ZMK 核心](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · C | 分体角色、矩阵扫描、USB HID 与 Studio RPC |
 | [EA3](https://github.com/c1od25/ErgoAstra-EA3/blob/main/README.zh-CN.md) · [EAair](https://github.com/c1od25/ErgoAstra-EAair/blob/main/README.zh-CN.md) | 板级配置、左右半区键图与接收器 |
@@ -21,32 +50,11 @@ ErgoAstra 是基于 ZMK 与 Zephyr 独立开发的键盘项目。两个可编程
 | [Studio+ 核心](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) · JavaScript | 写入键图前检测编辑冲突 |
 | [UF2 更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md) · Rust | 匹配镜像与设备，重连后核对身份 |
 
-## 一次按键的传输路径
+## 固件构建与发布状态
 
-```mermaid
-flowchart LR
-  L[左半区] -->|按键位置变化| R[2.4 GHz 接收器]
-  H[右半区] -->|按键位置变化| R
-  R --> K[查询图层与键位绑定]
-  K -->|USB HID| P[主机]
-  L -. USB 直连 .-> P
-  H -. USB 直连 .-> P
-  S[Studio+] <-->|串口 RPC| R
-  U[更新器] -->|设备身份与 UF2| R
-```
+按[开发指南](DEVELOPMENT.zh-CN.md)在对应型号的仓库中构建固件。每次完整构建生成左半区、右半区和接收器各一份 UF2 应用镜像。硬件兼容性与射频性能需另行实测。
 
-在接收器模式下，主机识别到一把键盘。双 USB 模式下，两个半区分别发送报告。如果一侧按住按键时另一侧切换图层，切换输出路径后仍须保证按下和释放事件相互对应。图中展示接收器和 USB 直连路径，低功耗蓝牙是独立的传输方式。
-
-| 设备 | 半区 | 接收器 |
-|---|---|---|
-| EA3 | nRF52840 外接 nRF24L01 | ESP32-S3，配备 LVGL 屏幕 |
-| EAair | nice!nano v2，使用片上无线电 | nice!nano v2，无屏幕 |
-
-**PCB 设计与外壳三维模型：** EA3 和 EAair 的可编辑源文件目前尚未公开。我们将在各项设计完善后分别公开相应的源文件。
-
-## 公开范围
-
-任选一个产品仓，按[开发指南](DEVELOPMENT.zh-CN.md)在本地构建左半区、右半区和接收器三个 UF2 应用镜像。EA3 对应带屏 ESP32-S3 接收器，EAair 对应无屏 nice!nano v2 接收器。构建成功不能证明实机兼容性或射频性能。图形编辑器、内部台架、设备密钥和固件二进制文件不随仓分发。项目尚未发布生产版本，与 ZMK 官方无隶属关系。
+项目目前处于开发阶段，尚未发布正式版。公开仓库不含 Studio+ 图形界面、内部测试台架、设备密钥或预编译固件。ErgoAstra 由项目维护者独立开发，与 ZMK 官方无隶属关系。
 
 本仓原创内容采用 [MIT 许可](LICENSE)。上游来源与各项许可条款见[致谢](CREDITS.zh-CN.md)。
 

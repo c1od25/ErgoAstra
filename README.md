@@ -1,4 +1,4 @@
-# ErgoAstra
+# ErgoAstra · Wireless ergonomic split keyboards
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -7,13 +7,42 @@
 
 > **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
 
-**Two split keyboards, three connection modes, one question: did the host receive the key you pressed?**
+## Overview
+
+ErgoAstra is a family of wireless ergonomic split keyboards built on a fork of [ZMK](https://github.com/zmkfirmware/zmk) and Zephyr. Custom PCBs and firmware modules support independent mode selection on each half, layer synchronization and receiver-based keymap configuration.
+
+EAair and EA3 share the EAP4 wireless protocol. They differ in their 2.4 GHz radios and receiver hardware.
 
 [Contributor setup](DEVELOPMENT.md) · [Credits & licenses](CREDITS.md)
 
-ErgoAstra is an independent keyboard project built on ZMK and Zephyr. It connects two programmable halves over USB, Bluetooth LE or a dedicated 2.4 GHz link. The public repositories let you inspect the firmware state machines, explore keymap editing and follow the update planner on a laptop.
+## Features
 
-| Explore | Product behavior |
+- **Split design:** Position and angle each half independently.
+- **Connectivity:** A hardware switch on each half selects USB, Bluetooth Low Energy (BLE) or a dedicated 2.4 GHz receiver.
+- **Keymap configuration:** Studio+ edits key bindings and behavior parameters. The receiver stores the configuration and synchronizes it with both halves over the radio link.
+
+## Connection topology
+
+The following configurations assume both halves use the same mode.
+
+| Mode | Input path | Host interface |
+|---|---|---|
+| USB | Each half connects directly to the host | Two independent USB HID keyboards |
+| BLE | Right half → left half → host | The left half acts as a Bluetooth HID keyboard |
+| 2.4 GHz | Both halves → receiver → host | The receiver acts as a single USB HID keyboard |
+
+## Hardware
+
+| Model | Keyboard halves | 2.4 GHz radio | Receiver |
+|---|---|---|---|
+| [EAair](https://github.com/c1od25/ErgoAstra-EAair) | nice!nano v2 (nRF52840) | On-chip nRF52840 radio with Nordic ESB | nice!nano v2 without a display |
+| [EA3](https://github.com/c1od25/ErgoAstra-EA3) | nice!nano v2 (nRF52840) | External nRF24L01+ with a custom C driver | ESP32-S3 with an LVGL display interface |
+
+PCB design files and 3D enclosure models will be published as each design is finalized.
+
+## Repositories
+
+| Repository | Contents |
 |---|---|
 | [ZMK core](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · C | Split roles, matrix scanning, USB HID and Studio RPC |
 | [EA3](https://github.com/c1od25/ErgoAstra-EA3) · [EAair](https://github.com/c1od25/ErgoAstra-EAair) | Board configurations, keymaps and receivers |
@@ -21,32 +50,11 @@ ErgoAstra is an independent keyboard project built on ZMK and Zephyr. It connect
 | [Studio+ core](https://github.com/c1od25/ErgoAstra-Studio-Core) · JavaScript | Check for conflicting edits before writing a keymap |
 | [UF2 updater](https://github.com/c1od25/ErgoAstra-UF2) · Rust | Match images to devices and verify identity on reconnect |
 
-## Follow a keypress
+## Firmware builds and release status
 
-```mermaid
-flowchart LR
-  L[Left half] -->|Position changes| R[2.4 GHz receiver]
-  H[Right half] -->|Position changes| R
-  R --> K[Layer and binding lookup]
-  K -->|USB HID| P[Host]
-  L -. Direct USB .-> P
-  H -. Direct USB .-> P
-  S[Studio+] <-->|Serial RPC| R
-  U[Updater] -->|Device identity and UF2| R
-```
+Follow the [development guide](DEVELOPMENT.md) in the repository for your model. A full build produces separate UF2 application images for the left half, right half and receiver. Hardware compatibility and RF performance require separate testing.
 
-In receiver mode, the host sees a single keyboard. In dual USB mode each half produces its own reports. A held key on one side and a layer change on the other make route changes particularly interesting: the original press and its release must agree. The diagram shows the receiver and direct USB paths; BLE is a separate transport.
-
-| Hardware | Halves | Receiver |
-|---|---|---|
-| EA3 | nRF52840 with external nRF24L01 | ESP32-S3 with LVGL display |
-| EAair | nice!nano v2 with onboard radio | nice!nano v2, headless |
-
-**PCB designs and 3D enclosure models:** The editable source files for EA3 and EAair are not yet public. We will publish the files for each design once it is complete.
-
-## Scope
-
-[Build the firmware locally](DEVELOPMENT.md) from either product repository. Each produces three UF2 application images: left, right and receiver. EA3 targets the ESP32-S3 display receiver; EAair targets a headless nice!nano v2. Build success does not establish hardware compatibility or RF performance. The graphical editor, lab infrastructure, device keys and firmware binaries are not distributed. There is no production release or official ZMK affiliation.
+ErgoAstra is under development and has no production release. The public repositories exclude the Studio+ graphical interface, internal test infrastructure, device keys and precompiled firmware. The project is independently maintained and has no official affiliation with ZMK.
 
 Original material in this repository: [MIT](LICENSE). See [credits](CREDITS.md) for upstream boundaries and separate license terms.
 
