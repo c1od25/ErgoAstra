@@ -1,6 +1,6 @@
 # ErgoAstra · 人体工学无线分体键盘
 
-[English](README.md) | **简体中文**
+[English](README.md) | **简体中文** · [第三方许可清单](doc/THIRD_PARTY_LICENSES.zh-CN.md)
 
 > [!IMPORTANT]
 > 本项目当前所有文档均由 AI 模型编写，尚未完成人工修改与校对。内容可能存在错误或遗漏，请仔细甄别，并在操作前核实关键信息。后续将逐步完成人工修改与校对。
@@ -54,14 +54,14 @@ ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发�
 | [ZMK 核心](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · C | 分体角色、矩阵扫描、USB HID 与 Studio RPC |
 | [EA3](https://github.com/c1od25/ErgoAstra-EA3/blob/main/README.zh-CN.md) · [EAair](https://github.com/c1od25/ErgoAstra-EAair/blob/main/README.zh-CN.md) | 板级配置、左右半区键图与接收器 |
 | [固件模块](https://github.com/c1od25/ErgoAstra-Modules/blob/main/README.zh-CN.md) · C | 连接模式管理、EAP4 通信、键位配置同步 |
-| [Studio+ 核心](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) · JavaScript | 写入键图前检测编辑冲突 |
+| [Studio+ Web](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) · JavaScript | 通过 Web Serial 在浏览器中编辑键图 |
 | [UF2 更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md) · Rust | 匹配镜像与设备，重连后核对身份 |
 
 ## 固件构建与发布状态
 
 按[开发指南](doc/DEVELOPMENT.zh-CN.md)在对应型号的仓库中构建固件。每次完整构建生成左半区、右半区和接收器各一份 UF2 应用镜像。硬件兼容性与射频性能需另行实测。
 
-项目目前处于开发阶段，尚未发布正式版。公开仓库不含 Studio+ 图形界面、内部测试台架、设备密钥或预编译固件。ErgoAstra 由项目维护者独立开发，与 ZMK 官方无隶属关系。
+项目目前处于开发阶段，尚未发布正式版。公开仓库不含内部测试台架、设备密钥或预编译固件。ErgoAstra 由项目维护者独立开发，与 ZMK 官方无隶属关系。
 
 本仓原创内容采用 [MIT 许可](LICENSE)。上游来源与各项许可条款见[致谢](doc/CREDITS.zh-CN.md)。
 

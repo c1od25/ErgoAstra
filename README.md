@@ -1,6 +1,6 @@
 # ErgoAstra · Wireless ergonomic split keyboards
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [简体中文](README.zh-CN.md) · [Third-party licenses](doc/THIRD_PARTY_LICENSES.md)
 
 > [!IMPORTANT]
 > AI models wrote all current project documentation. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
@@ -54,14 +54,14 @@ The hardware directories currently contain descriptions only. PCB design files, 
 | [ZMK core](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · C | Split roles, matrix scanning, USB HID and Studio RPC |
 | [EA3](https://github.com/c1od25/ErgoAstra-EA3) · [EAair](https://github.com/c1od25/ErgoAstra-EAair) | Board configurations, keymaps and receivers |
 | [Firmware modules](https://github.com/c1od25/ErgoAstra-Modules) · C | Connection modes, EAP4 communication and keymap synchronization |
-| [Studio+ core](https://github.com/c1od25/ErgoAstra-Studio-Core) · JavaScript | Check for conflicting edits before writing a keymap |
+| [Studio+ Web](https://github.com/c1od25/ErgoAstra-Studio-Core) · JavaScript | Edit keymaps in the browser over Web Serial |
 | [UF2 updater](https://github.com/c1od25/ErgoAstra-UF2) · Rust | Match images to devices and verify identity on reconnect |
 
 ## Firmware builds and release status
 
 Follow the [development guide](doc/DEVELOPMENT.md) in the repository for your model. A full build produces separate UF2 application images for the left half, right half and receiver. Hardware compatibility and RF performance require separate testing.
 
-ErgoAstra is under development and has no production release. The public repositories exclude the Studio+ graphical interface, internal test infrastructure, device keys and precompiled firmware. The project is independently maintained and has no official affiliation with ZMK.
+ErgoAstra is under development and has no production release. The public repositories exclude internal test infrastructure, device keys and precompiled firmware. The project is independently maintained and has no official affiliation with ZMK.
 
 Original material in this repository: [MIT](LICENSE). See [credits](doc/CREDITS.md) for upstream boundaries and separate license terms.
 

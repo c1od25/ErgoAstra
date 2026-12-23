@@ -18,7 +18,7 @@
 ## 显示、工业设计与工具
 
 - [janpfischer / zmk-dongle-screen](https://github.com/janpfischer/zmk-dongle-screen) 是上游屏幕项目；[LVGL](https://github.com/lvgl/lvgl) 提供嵌入式界面工具；[carrefinho / Prospector](https://github.com/carrefinho/prospector) 提供外壳与安装设计参考。EA3 包含改编的 YADS 显示模块以及 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) 和 [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 字形子集，详见[字体声明](https://github.com/c1od25/ErgoAstra-EA3/tree/main/modules/dongle-screen/ui/src/fonts)。
-- [FigCraft](https://github.com/storytold/figcraft)、[Material Design](https://m3.material.io/)、[Beer CSS](https://github.com/beercss/beercss)、[Cascadia Code](https://github.com/microsoft/cascadia-code)、[Simple Icons](https://github.com/simple-icons/simple-icons) 和 [Web 界面指南](https://github.com/vercel-labs/web-interface-guidelines)：界面及内部工具的设计、素材与审查参考。本仓库不分发字体或品牌图标包。
+- [FigCraft](https://github.com/storytold/figcraft)、[Material Design](https://m3.material.io/)、[Beer CSS](https://github.com/beercss/beercss)、[Cascadia Code](https://github.com/microsoft/cascadia-code)、[Simple Icons](https://github.com/simple-icons/simple-icons) 和 [Web 界面指南](https://github.com/vercel-labs/web-interface-guidelines)：界面及内部工具的设计、素材与审查参考。Studio+ 随包分发的字体、图标和协议声明见[第三方许可清单](THIRD_PARTY_LICENSES.zh-CN.md)。
 
 ## 独立许可
 

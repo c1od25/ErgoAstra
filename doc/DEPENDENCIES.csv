@@ -1,0 +1,154 @@
+lock,component,version_or_commit,license_or_review_note,source
+Modules/deps.json,zephyr,10ba6d0cb38bc3d258775d27982f707599320085,Apache-2.0; file exceptions,https://github.com/zmkfirmware/zephyr/tree/10ba6d0cb38bc3d258775d27982f707599320085
+Modules/deps.json,modules/hal/cmsis,d1b8b20b6278615b00e136374540eb1c00dcabe7,Apache-2.0,https://github.com/zephyrproject-rtos/cmsis/tree/d1b8b20b6278615b00e136374540eb1c00dcabe7
+Modules/deps.json,modules/hal/nordic,37ca068d7b013fb65a2acc9306bffa48a3e72839,nrfx BSD-3-Clause; inspect selected files,https://github.com/zephyrproject-rtos/hal_nordic/tree/37ca068d7b013fb65a2acc9306bffa48a3e72839
+Modules/deps.json,modules/hal/espressif,202c59552dc98e5cd02386313e1977ecb17a131f,Apache-2.0; inspect binary terms,https://github.com/zephyrproject-rtos/hal_espressif/tree/202c59552dc98e5cd02386313e1977ecb17a131f
+Modules/deps.json,modules/lib/cmsis_6,783317a3072554acbac86cca2ff24928cbf98d30,Apache-2.0,https://github.com/zephyrproject-rtos/CMSIS_6/tree/783317a3072554acbac86cca2ff24928cbf98d30
+Modules/deps.json,modules/lib/nanopb,7307ce399b81ddcb3c3a5dc862c52d4754328d38,Zlib,https://github.com/zephyrproject-rtos/nanopb/tree/7307ce399b81ddcb3c3a5dc862c52d4754328d38
+Modules/deps.json,modules/lib/gui/lvgl,f1db87ee98f1810328a8419572fa42a3b5f352ae,MIT,https://github.com/zmkfirmware/lvgl/tree/f1db87ee98f1810328a8419572fa42a3b5f352ae
+Modules/deps.json,modules/msgs/zmk-studio-messages,6cb4c283e76209d59c45fbcb218800cd19e9339d,MIT,https://github.com/zmkfirmware/zmk-studio-messages/tree/6cb4c283e76209d59c45fbcb218800cd19e9339d
+Modules/deps.json,modules/crypto/mbedtls,4952e1328529ee549d412b498ea71c54f30aa3b1,Apache-2.0 OR GPL-2.0-or-later; file exceptions,https://github.com/zephyrproject-rtos/mbedtls/tree/4952e1328529ee549d412b498ea71c54f30aa3b1
+Modules/deps.json,modules/crypto/tinycrypt,1012a3ebee18c15ede5efc8332ee2fc37817670f,BSD-3-Clause,https://github.com/zephyrproject-rtos/tinycrypt/tree/1012a3ebee18c15ede5efc8332ee2fc37817670f
+Modules/deps.json,modules/debug/segger,cf56b1d9c80f81a26e2ac5727c9cf177116a4692,SEGGER RTT custom terms; check files,https://github.com/zephyrproject-rtos/segger/tree/cf56b1d9c80f81a26e2ac5727c9cf177116a4692
+Modules/deps.json,modules/lib/picolibc,82d62ed1ac55b4e34a12d0390aced2dc9af13fc9,mixed; see COPYING.picolibc and COPYING.NEWLIB,https://github.com/zephyrproject-rtos/picolibc/tree/82d62ed1ac55b4e34a12d0390aced2dc9af13fc9
+Modules/deps.json,nrf,79530ea5fcd3ead0df25638e9df979c3d71a5c63,LicenseRef-Nordic-5-Clause; file exceptions,https://github.com/badjeff/sdk-nrf/tree/79530ea5fcd3ead0df25638e9df979c3d71a5c63
+Modules/deps.json,nrfxlib,dfadf17305d8f000eda9aa74a5b9ff1c5647a23e,LicenseRef-Nordic-5-Clause; check binary terms,https://github.com/nrfconnect/sdk-nrfxlib/tree/dfadf17305d8f000eda9aa74a5b9ff1c5647a23e
+Modules/deps.json,esb,ba167d9f3db4abbdc9b67887ca3ea66c64f2d956,LicenseRef-Nordic-5-Clause; file exceptions,https://github.com/nrfconnect/sdk-nrf/tree/ba167d9f3db4abbdc9b67887ca3ea66c64f2d956
+EA3/esptool-requirements.txt,PyYAML,6.0.3,MIT,https://pypi.org/project/PyYAML/6.0.3/
+EA3/esptool-requirements.txt,argcomplete,3.7.2,Apache-2.0,https://pypi.org/project/argcomplete/3.7.2/
+EA3/esptool-requirements.txt,bitstring,5.0.0,MIT,https://pypi.org/project/bitstring/5.0.0/
+EA3/esptool-requirements.txt,cffi,2.1.1,MIT-0,https://pypi.org/project/cffi/2.1.1/
+EA3/esptool-requirements.txt,cryptography,50.0.2,Apache-2.0 OR BSD-3-Clause,https://pypi.org/project/cryptography/50.0.2/
+EA3/esptool-requirements.txt,ecdsa,0.19.2,MIT,https://pypi.org/project/ecdsa/0.19.2/
+EA3/esptool-requirements.txt,esptool,4.8.1,GPL-2.0-or-later,https://pypi.org/project/esptool/4.8.1/
+EA3/esptool-requirements.txt,intelhex,2.3.0,BSD; verify variant,https://pypi.org/project/intelhex/2.3.0/
+EA3/esptool-requirements.txt,pycparser,3.11,BSD-3-Clause,https://pypi.org/project/pycparser/3.11/
+EA3/esptool-requirements.txt,pyserial,3.5,BSD; verify variant,https://pypi.org/project/pyserial/3.5/
+EA3/esptool-requirements.txt,reedsolo,1.7.0,Public domain / MIT-0 / Unlicense; verify distribution,https://pypi.org/project/reedsolo/1.7.0/
+EA3/esptool-requirements.txt,six,1.17.0,MIT,https://pypi.org/project/six/1.17.0/
+EA3/esptool-requirements.txt,tibs,2.0.2,MIT,https://pypi.org/project/tibs/2.0.2/
+Studio-Core/package-lock.json,@esbuild/aix-ppc64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/android-arm,0.28.2,MIT,https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/android-arm64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/android-x64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/darwin-arm64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/darwin-x64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/freebsd-arm64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/freebsd-x64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-arm,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-arm64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-ia32,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-loong64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-mips64el,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-ppc64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-riscv64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-s390x,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/linux-x64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/netbsd-arm64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/netbsd-x64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/openbsd-arm64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/openbsd-x64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/openharmony-arm64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/sunos-x64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/win32-arm64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/win32-ia32,0.28.2,MIT,https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.28.2.tgz
+Studio-Core/package-lock.json,@esbuild/win32-x64,0.28.2,MIT,https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz
+Studio-Core/package-lock.json,@napi-rs/lzma-linux-x64-gnu,1.5.1,MIT,https://registry.npmjs.org/@napi-rs/lzma-linux-x64-gnu/-/lzma-linux-x64-gnu-1.5.1.tgz
+Studio-Core/package-lock.json,@protobufjs/aspromise,1.1.2,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/aspromise/-/aspromise-1.1.2.tgz
+Studio-Core/package-lock.json,@protobufjs/base64,1.1.2,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/base64/-/base64-1.1.2.tgz
+Studio-Core/package-lock.json,@protobufjs/codegen,2.0.5,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/codegen/-/codegen-2.0.5.tgz
+Studio-Core/package-lock.json,@protobufjs/eventemitter,1.1.1,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/eventemitter/-/eventemitter-1.1.1.tgz
+Studio-Core/package-lock.json,@protobufjs/fetch,1.1.1,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/fetch/-/fetch-1.1.1.tgz
+Studio-Core/package-lock.json,@protobufjs/float,1.0.2,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/float/-/float-1.0.2.tgz
+Studio-Core/package-lock.json,@protobufjs/path,1.1.2,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/path/-/path-1.1.2.tgz
+Studio-Core/package-lock.json,@protobufjs/pool,1.1.0,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/pool/-/pool-1.1.0.tgz
+Studio-Core/package-lock.json,@protobufjs/utf8,1.1.2,BSD-3-Clause,https://registry.npmjs.org/@protobufjs/utf8/-/utf8-1.1.2.tgz
+Studio-Core/package-lock.json,@rollup/rollup-android-arm-eabi,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-android-arm64,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-android-x64,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-android-x64/-/rollup-android-x64-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-darwin-arm64,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-darwin-x64,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-freebsd-arm64,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-freebsd-x64,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-arm-gnueabihf,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-arm-musleabihf,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-arm64-gnu,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-arm64-musl,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-loong64-gnu,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-loong64-musl,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-ppc64-gnu,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-ppc64-musl,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-riscv64-gnu,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-riscv64-musl,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-s390x-gnu,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-x64-gnu,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-linux-x64-musl,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-openbsd-x64,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-openharmony-arm64,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-win32-arm64-msvc,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-win32-ia32-msvc,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-win32-x64-gnu,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.67.4.tgz
+Studio-Core/package-lock.json,@rollup/rollup-win32-x64-msvc,4.67.4,MIT,https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.67.4.tgz
+Studio-Core/package-lock.json,@types/estree,1.0.10,MIT,https://registry.npmjs.org/@types/estree/-/estree-1.0.10.tgz
+Studio-Core/package-lock.json,@types/node,26.6.6,MIT,https://registry.npmjs.org/@types/node/-/node-26.6.6.tgz
+Studio-Core/package-lock.json,esbuild,0.28.2,MIT,https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz
+Studio-Core/package-lock.json,fdir,6.5.0,MIT,https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz
+Studio-Core/package-lock.json,fsevents,2.3.3,MIT,https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz
+Studio-Core/package-lock.json,long,5.3.2,Apache-2.0,https://registry.npmjs.org/long/-/long-5.3.2.tgz
+Studio-Core/package-lock.json,nanoid,3.3.20,MIT,https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz
+Studio-Core/package-lock.json,picocolors,1.1.1,ISC,https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz
+Studio-Core/package-lock.json,picomatch,4.0.7,MIT,https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz
+Studio-Core/package-lock.json,postcss,8.5.32,MIT,https://registry.npmjs.org/postcss/-/postcss-8.5.32.tgz
+Studio-Core/package-lock.json,protobufjs,7.6.6,BSD-3-Clause,https://registry.npmjs.org/protobufjs/-/protobufjs-7.6.6.tgz
+Studio-Core/package-lock.json,rollup,4.67.4,MIT,https://registry.npmjs.org/rollup/-/rollup-4.67.4.tgz
+Studio-Core/package-lock.json,source-map-js,1.2.2,BSD-3-Clause,https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.2.tgz
+Studio-Core/package-lock.json,tinyglobby,0.2.17,MIT,https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz
+Studio-Core/package-lock.json,undici-types,8.9.0,MIT,https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz
+Studio-Core/package-lock.json,vite,7.3.7,MIT,https://registry.npmjs.org/vite/-/vite-7.3.7.tgz
+UF2/Cargo.lock,anstream,1.0.1,MIT OR Apache-2.0,https://crates.io/crates/anstream/1.0.1
+UF2/Cargo.lock,anstyle,1.0.15,MIT OR Apache-2.0,https://crates.io/crates/anstyle/1.0.15
+UF2/Cargo.lock,anstyle-parse,1.0.1,MIT OR Apache-2.0,https://crates.io/crates/anstyle-parse/1.0.1
+UF2/Cargo.lock,anstyle-query,1.1.6,MIT OR Apache-2.0,https://crates.io/crates/anstyle-query/1.1.6
+UF2/Cargo.lock,anstyle-wincon,3.0.12,MIT OR Apache-2.0,https://crates.io/crates/anstyle-wincon/3.0.12
+UF2/Cargo.lock,anyhow,1.0.105,MIT OR Apache-2.0,https://crates.io/crates/anyhow/1.0.105
+UF2/Cargo.lock,block-buffer,0.10.4,MIT OR Apache-2.0,https://crates.io/crates/block-buffer/0.10.4
+UF2/Cargo.lock,cc,1.14.0,MIT OR Apache-2.0,https://crates.io/crates/cc/1.14.0
+UF2/Cargo.lock,cfg-if,1.0.5,MIT OR Apache-2.0,https://crates.io/crates/cfg-if/1.0.5
+UF2/Cargo.lock,clap,4.6.10,MIT OR Apache-2.0,https://crates.io/crates/clap/4.6.10
+UF2/Cargo.lock,clap_builder,4.6.10,MIT OR Apache-2.0,https://crates.io/crates/clap_builder/4.6.10
+UF2/Cargo.lock,clap_derive,4.6.9,MIT OR Apache-2.0,https://crates.io/crates/clap_derive/4.6.9
+UF2/Cargo.lock,clap_lex,1.1.2,MIT OR Apache-2.0,https://crates.io/crates/clap_lex/1.1.2
+UF2/Cargo.lock,colorchoice,1.0.6,MIT OR Apache-2.0,https://crates.io/crates/colorchoice/1.0.6
+UF2/Cargo.lock,cpufeatures,0.2.17,MIT OR Apache-2.0,https://crates.io/crates/cpufeatures/0.2.17
+UF2/Cargo.lock,crypto-common,0.1.7,MIT OR Apache-2.0,https://crates.io/crates/crypto-common/0.1.7
+UF2/Cargo.lock,digest,0.10.7,MIT OR Apache-2.0,https://crates.io/crates/digest/0.10.7
+UF2/Cargo.lock,find-msvc-tools,0.1.18,MIT OR Apache-2.0,https://crates.io/crates/find-msvc-tools/0.1.18
+UF2/Cargo.lock,generic-array,0.14.7,MIT,https://crates.io/crates/generic-array/0.14.7
+UF2/Cargo.lock,heck,0.5.0,MIT OR Apache-2.0,https://crates.io/crates/heck/0.5.0
+UF2/Cargo.lock,hex,0.4.3,MIT OR Apache-2.0,https://crates.io/crates/hex/0.4.3
+UF2/Cargo.lock,hidapi,2.6.7,MIT,https://crates.io/crates/hidapi/2.6.7
+UF2/Cargo.lock,is_terminal_polyfill,1.70.2,MIT OR Apache-2.0,https://crates.io/crates/is_terminal_polyfill/1.70.2
+UF2/Cargo.lock,itoa,1.0.19,MIT OR Apache-2.0,https://crates.io/crates/itoa/1.0.19
+UF2/Cargo.lock,libc,0.2.191,MIT OR Apache-2.0,https://crates.io/crates/libc/0.2.191
+UF2/Cargo.lock,memchr,2.8.4,Unlicense OR MIT,https://crates.io/crates/memchr/2.8.4
+UF2/Cargo.lock,once_cell_polyfill,1.70.2,MIT OR Apache-2.0,https://crates.io/crates/once_cell_polyfill/1.70.2
+UF2/Cargo.lock,pkg-config,0.3.34,MIT OR Apache-2.0,https://crates.io/crates/pkg-config/0.3.34
+UF2/Cargo.lock,proc-macro2,1.0.107,MIT OR Apache-2.0,https://crates.io/crates/proc-macro2/1.0.107
+UF2/Cargo.lock,quote,1.0.47,MIT OR Apache-2.0,https://crates.io/crates/quote/1.0.47
+UF2/Cargo.lock,serde,1.0.230,MIT OR Apache-2.0,https://crates.io/crates/serde/1.0.230
+UF2/Cargo.lock,serde_core,1.0.230,MIT OR Apache-2.0,https://crates.io/crates/serde_core/1.0.230
+UF2/Cargo.lock,serde_derive,1.0.230,MIT OR Apache-2.0,https://crates.io/crates/serde_derive/1.0.230
+UF2/Cargo.lock,serde_json,1.0.157,MIT OR Apache-2.0,https://crates.io/crates/serde_json/1.0.157
+UF2/Cargo.lock,sha2,0.10.9,MIT OR Apache-2.0,https://crates.io/crates/sha2/0.10.9
+UF2/Cargo.lock,shlex,2.0.1,MIT OR Apache-2.0,https://crates.io/crates/shlex/2.0.1
+UF2/Cargo.lock,strsim,0.11.1,MIT,https://crates.io/crates/strsim/0.11.1
+UF2/Cargo.lock,syn,3.0.10,MIT OR Apache-2.0,https://crates.io/crates/syn/3.0.10
+UF2/Cargo.lock,typenum,1.20.1,MIT OR Apache-2.0,https://crates.io/crates/typenum/1.20.1
+UF2/Cargo.lock,unicode-ident,1.0.27,(MIT OR Apache-2.0) AND Unicode-3.0,https://crates.io/crates/unicode-ident/1.0.27
+UF2/Cargo.lock,utf8parse,0.2.2,Apache-2.0 OR MIT,https://crates.io/crates/utf8parse/0.2.2
+UF2/Cargo.lock,version_check,0.9.5,MIT/Apache-2.0,https://crates.io/crates/version_check/0.9.5
+UF2/Cargo.lock,windows-link,0.2.1,MIT OR Apache-2.0,https://crates.io/crates/windows-link/0.2.1
+UF2/Cargo.lock,windows-link,0.101.0,MIT OR Apache-2.0,https://crates.io/crates/windows-link/0.101.0
+UF2/Cargo.lock,windows-sys,0.61.2,MIT OR Apache-2.0,https://crates.io/crates/windows-sys/0.61.2
+UF2/Cargo.lock,windows-sys,0.101.0,MIT OR Apache-2.0,https://crates.io/crates/windows-sys/0.101.0
+UF2/Cargo.lock,zmij,1.0.23,MIT,https://crates.io/crates/zmij/1.0.23

@@ -93,6 +93,6 @@ west list zmk ErgoAstra-Modules zephyr
 
 ## 4. 集成边界
 
-- [Studio+](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) 可直接阅读 JavaScript 模块，浏览器状态管理依赖 `window`。[Rust 更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md)可在仓库内执行 `cargo check --locked`。访问设备需要 Windows x64。
+- [Studio+](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) 在该仓库使用 Node.js 22.12+，依次运行 `npm ci`、`npm run dev`。连接设备需支持 Web Serial。[Rust 更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md)可在仓库内执行 `cargo check --locked`。访问设备需要 Windows x64。
 
 请遵守 [ZMK 洁净室开发要求](https://zmk.dev/docs/development/contributing/clean-room)，硬件相关代码放在外部模块。向文件所在仓库提交改动，核心分支选择本项目派生仓的 `ergoastra/product`，产品仓选择 `main`。

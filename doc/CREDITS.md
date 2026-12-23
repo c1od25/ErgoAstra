@@ -18,7 +18,7 @@ Thank you to the maintainers, hardware designers and documentation writers behin
 ## Display, industrial design and tooling
 
 - [janpfischer / zmk-dongle-screen](https://github.com/janpfischer/zmk-dongle-screen) — upstream display project; [LVGL](https://github.com/lvgl/lvgl) — embedded UI toolkit. [carrefinho / Prospector](https://github.com/carrefinho/prospector) — enclosure and mounting reference. EA3 includes an adapted YADS display and glyph subsets from [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts). See the [font notices](https://github.com/c1od25/ErgoAstra-EA3/tree/main/modules/dongle-screen/ui/src/fonts).
-- [FigCraft](https://github.com/storytold/figcraft), [Material Design](https://m3.material.io/), [Beer CSS](https://github.com/beercss/beercss), [Cascadia Code](https://github.com/microsoft/cascadia-code), [Simple Icons](https://github.com/simple-icons/simple-icons) and [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) — design, assets and review references for the wider UI and lab. No fonts or brand icon bundles are shipped here.
+- [FigCraft](https://github.com/storytold/figcraft), [Material Design](https://m3.material.io/), [Beer CSS](https://github.com/beercss/beercss), [Cascadia Code](https://github.com/microsoft/cascadia-code), [Simple Icons](https://github.com/simple-icons/simple-icons) and [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) — design, assets and review references for the wider UI and lab. For bundled Studio+ fonts, symbols and protocol notices see the [license inventory](THIRD_PARTY_LICENSES.md).
 
 ## Separate licensing
 

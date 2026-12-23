@@ -93,6 +93,6 @@ west list zmk ErgoAstra-Modules zephyr
 
 ## 4. Integration boundaries
 
-- For [Studio+](https://github.com/c1od25/ErgoAstra-Studio-Core), read the JavaScript modules directly; the browser store requires `window`. For the [Rust updater](https://github.com/c1od25/ErgoAstra-UF2), run `cargo check --locked` in its repository. Device access requires Windows x64.
+- For [Studio+](https://github.com/c1od25/ErgoAstra-Studio-Core), run `npm ci` and `npm run dev` in the Studio repository with Node.js 22.12+; device access requires Web Serial. For the [Rust updater](https://github.com/c1od25/ErgoAstra-UF2), run `cargo check --locked` in its repository. Device access requires Windows x64.
 
 Respect [ZMK clean-room requirements](https://zmk.dev/docs/development/contributing/clean-room). Keep hardware-specific code in external modules. Submit changes to the repository that owns the files, targeting `ergoastra/product` for this fork and `main` for the product repositories.
