@@ -15,6 +15,23 @@ EAair and EA3 share the EAP4 wireless protocol. They differ in their 2.4 GHz rad
 
 [Documentation](doc/) · [Contributor setup](doc/DEVELOPMENT.md) · [Credits & licenses](doc/CREDITS.md)
 
+### System architecture
+
+```mermaid
+flowchart TB
+    Z["ZMK + Zephyr"] --> A["EA3 · RF24"]
+    Z --> B["EAair · Nordic ESB"]
+    M["Shared modules · EAP4"] --> A
+    M --> B
+    A --> D["Three firmware images per model"]
+    B --> D
+    U["UF2 · Rust"] -->|Update| D
+    D --> L["Left half"]
+    D --> R["Right half"]
+    D --> C["Receiver"]
+    S["Studio+ · Web"] -->|Web Serial| C
+```
+
 ## Features
 
 - **Split design:** Position and angle each half independently.
@@ -24,6 +41,25 @@ EAair and EA3 share the EAP4 wireless protocol. They differ in their 2.4 GHz rad
 ## Connection topology
 
 The following configurations assume both halves use the same mode.
+
+```mermaid
+flowchart TB
+    subgraph usb["USB"]
+        direction TB
+        UL["Left"] -->|HID| UH["Host"]
+        UR["Right"] -->|HID| UH
+    end
+    subgraph ble["BLE"]
+        direction TB
+        BR["Right"] --> BL["Left"] -->|BLE HID| BH["Host"]
+    end
+    subgraph rf["2.4 GHz"]
+        direction TB
+        FL["Left"] -->|EAP4| RX["Receiver"]
+        FR["Right"] -->|EAP4| RX
+        RX -->|USB HID| FH["Host"]
+    end
+```
 
 | Mode | Input path | Host interface |
 |---|---|---|

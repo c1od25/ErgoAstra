@@ -15,6 +15,23 @@ ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发�
 
 [项目文档](doc/) · [贡献者环境搭建](doc/DEVELOPMENT.zh-CN.md) · [致谢与许可](doc/CREDITS.zh-CN.md)
 
+### 系统架构
+
+```mermaid
+flowchart TB
+    Z["ZMK + Zephyr"] --> A["EA3 · RF24"]
+    Z --> B["EAair · Nordic ESB"]
+    M["共享模块 · EAP4"] --> A
+    M --> B
+    A --> D["每款产品的三端固件"]
+    B --> D
+    U["UF2 · Rust"] -->|更新| D
+    D --> L["左半区"]
+    D --> R["右半区"]
+    D --> C["接收器"]
+    S["Studio+ · Web"] -->|Web Serial| C
+```
+
 ## 功能特性
 
 - **分体结构**：左右半区可独立摆放，间距和角度可按使用习惯调整。
@@ -24,6 +41,25 @@ ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发�
 ## 连接拓扑
 
 下表列出左右半区处于同一模式时的连接方式。
+
+```mermaid
+flowchart TB
+    subgraph usb["USB"]
+        direction TB
+        UL["左半区"] -->|HID| UH["主机"]
+        UR["右半区"] -->|HID| UH
+    end
+    subgraph ble["BLE"]
+        direction TB
+        BR["右半区"] --> BL["左半区"] -->|BLE HID| BH["主机"]
+    end
+    subgraph rf["2.4 GHz"]
+        direction TB
+        FL["左半区"] -->|EAP4| RX["接收器"]
+        FR["右半区"] -->|EAP4| RX
+        RX -->|USB HID| FH["主机"]
+    end
+```
 
 | 模式 | 数据传输路径 | 主机端接口 |
 |---|---|---|
