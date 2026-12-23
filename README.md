@@ -5,10 +5,6 @@
 > [!IMPORTANT]
 > This project’s documentation was written with AI assistance. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
 
-Check bilingual document links and inventory fields. Run `./scripts/test.sh` at the repository root without hardware.
-
-[Host tests](doc/TESTING.md) · [Architecture and dependencies](doc/ARCHITECTURE.md) · [AI-assisted development](doc/AI_DEVELOPMENT.md)
-
 > **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
 
 ## Overview
@@ -23,7 +19,7 @@ EAair and EA3 share the EAP4 wireless protocol. They differ in their 2.4 GHz rad
 
 - **Split design:** Position and angle each half independently.
 - **Connectivity:** A hardware switch on each half selects USB, Bluetooth Low Energy (BLE) or a dedicated 2.4 GHz receiver.
-- **Keymap configuration:** Studio+ edits key bindings and behavior parameters. The receiver stores the configuration and synchronizes it with both halves over the radio link.
+- **Keymap configuration:** Edit key bindings and behavior parameters in Studio+.
 
 ## Connection topology
 
@@ -33,7 +29,9 @@ The following configurations assume both halves use the same mode.
 |---|---|---|
 | USB | Each half connects directly to the host | Two independent USB HID keyboards |
 | BLE | Right half → left half → host | The left half acts as a Bluetooth HID keyboard |
-| 2.4 GHz | Both halves → receiver → host | The receiver acts as a single USB HID keyboard |
+| 2.4 GHz | Both halves → EAP4 → receiver → host | The receiver acts as a single USB HID keyboard |
+
+**Keymap sync:** Studio+ → Web Serial → receiver stores the keymap → wireless sync to both halves.
 
 ## Hardware
 
@@ -64,6 +62,8 @@ The hardware directories currently contain descriptions only. PCB design files, 
 ## Firmware builds and release status
 
 Follow the [development guide](doc/DEVELOPMENT.md) in the repository for your model. A full build produces separate UF2 application images for the left half, right half and receiver. Hardware compatibility and RF performance require separate testing.
+
+Run `./scripts/test.sh` at the root of this repository to check bilingual documentation links and dependency inventory fields. This check needs no hardware and does not build firmware.
 
 ErgoAstra is under development and has no production release. The public repositories exclude internal test infrastructure, device keys and precompiled firmware. The project is independently maintained and has no official affiliation with ZMK.
 
