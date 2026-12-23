@@ -9,6 +9,10 @@
 
 [Overview](../README.md) · [ZMK changes](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · [Contribution rules](../CONTRIBUTING.md)
 
+Run `./scripts/test.sh` in the current checkout to check documentation or product configuration before initializing keys. Switch to the product repository for compilation.
+
+[Host tests](TESTING.md) · [Architecture and dependencies](ARCHITECTURE.md) · [AI-assisted development](AI_DEVELOPMENT.md)
+
 ## Build all three application images
 
 Start in an empty directory. Use x86-64 Linux or WSL2 with a Linux filesystem, Bash, Git, Python 3.10+, `flock` (util-linux) and a running Docker Engine accessible to your user. EA3 also needs curl, tar, xz and [uv](https://docs.astral.sh/uv/getting-started/installation/). Allow several GB of free space and network access to GitHub, Docker Hub and PyPI. No private repository, pre-existing west workspace or device is required.

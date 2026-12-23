@@ -9,6 +9,10 @@
 
 [项目主页](../README.zh-CN.md) · [ZMK 核心改动](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · [贡献规则](../CONTRIBUTING.zh-CN.md)
 
+在当前仓库运行 `./scripts/test.sh` 可先检查文档或产品配置，无需初始化密钥。编译前请切换到目标产品仓。
+
+[主机测试](TESTING.zh-CN.md) · [架构与依赖](ARCHITECTURE.zh-CN.md) · [AI 辅助开发](AI_DEVELOPMENT.zh-CN.md)
+
 ## 构建三端应用镜像
 
 从空目录开始。使用 x86-64 Linux 或 WSL2 的 Linux 文件系统，安装 Bash、Git、Python 3.10 及以上版本、`flock`（util-linux），确保当前用户能访问运行中的 Docker Engine。EA3 还需 curl、tar、xz 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。预留数 GB 磁盘空间，确保可访问 GitHub、Docker Hub 和 PyPI。无需私有仓库、现成的 west 工作区或实物设备。

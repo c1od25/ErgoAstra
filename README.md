@@ -5,6 +5,10 @@
 > [!IMPORTANT]
 > AI models wrote all current project documentation. Human editing and proofreading are still pending. The documentation may contain errors or omissions. Read it critically and verify key details before taking action. Human editors will revise and proofread the documents in stages.
 
+Check bilingual document links and inventory fields. Run `./scripts/test.sh` at the repository root without hardware.
+
+[Host tests](doc/TESTING.md) · [Architecture and dependencies](doc/ARCHITECTURE.md) · [AI-assisted development](doc/AI_DEVELOPMENT.md)
+
 > **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
 
 ## Overview

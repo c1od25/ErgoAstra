@@ -12,3 +12,7 @@
 涉及 ZMK 的工作（包括使用 AI 辅助的部分）须遵守[洁净室开发要求](https://zmk.dev/docs/development/contributing/clean-room)。开发 ZMK 功能时，不得研读 GPL 源码或复用非 MIT 许可的实现。桌面端代码应独立维护。
 
 [贡献者环境搭建](doc/DEVELOPMENT.zh-CN.md)
+
+使用合成数据运行 `./scripts/test.sh`，列出命令、结果和未验证项。使用 AI 时说明参与范围和人工审查情况。
+
+[AGENTS.md](AGENTS.md) · [主机测试](doc/TESTING.zh-CN.md) · [架构与依赖](doc/ARCHITECTURE.zh-CN.md) · [AI 辅助开发](doc/AI_DEVELOPMENT.zh-CN.md)
