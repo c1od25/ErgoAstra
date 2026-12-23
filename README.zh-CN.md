@@ -13,7 +13,7 @@ ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发�
 
 目前提供 EAair 和 EA3 两套硬件方案。两者共用 EAP4 无线协议，主要区别在于 2.4 GHz 无线芯片和接收器配置。
 
-[贡献者环境搭建](DEVELOPMENT.zh-CN.md) · [致谢与许可](CREDITS.zh-CN.md)
+[项目文档](doc/) · [贡献者环境搭建](doc/DEVELOPMENT.zh-CN.md) · [致谢与许可](doc/CREDITS.zh-CN.md)
 
 ## 功能特性
 
@@ -59,10 +59,10 @@ ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发�
 
 ## 固件构建与发布状态
 
-按[开发指南](DEVELOPMENT.zh-CN.md)在对应型号的仓库中构建固件。每次完整构建生成左半区、右半区和接收器各一份 UF2 应用镜像。硬件兼容性与射频性能需另行实测。
+按[开发指南](doc/DEVELOPMENT.zh-CN.md)在对应型号的仓库中构建固件。每次完整构建生成左半区、右半区和接收器各一份 UF2 应用镜像。硬件兼容性与射频性能需另行实测。
 
 项目目前处于开发阶段，尚未发布正式版。公开仓库不含 Studio+ 图形界面、内部测试台架、设备密钥或预编译固件。ErgoAstra 由项目维护者独立开发，与 ZMK 官方无隶属关系。
 
-本仓原创内容采用 [MIT 许可](LICENSE)。上游来源与各项许可条款见[致谢](CREDITS.zh-CN.md)。
+本仓原创内容采用 [MIT 许可](LICENSE)。上游来源与各项许可条款见[致谢](doc/CREDITS.zh-CN.md)。
 
 [贡献指南](CONTRIBUTING.zh-CN.md) · [安全政策](SECURITY.zh-CN.md)

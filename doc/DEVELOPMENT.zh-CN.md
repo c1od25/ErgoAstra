@@ -7,7 +7,7 @@
 
 > **射频性能：尚未验证射频性能是否符合预期。** 暂不对通信距离、时延、吞吐量或可靠性作出承诺。
 
-[项目主页](README.zh-CN.md) · [ZMK 核心改动](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · [贡献规则](CONTRIBUTING.zh-CN.md)
+[项目主页](../README.zh-CN.md) · [ZMK 核心改动](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · [贡献规则](../CONTRIBUTING.zh-CN.md)
 
 ## 构建三端应用镜像
 

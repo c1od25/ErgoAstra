@@ -13,7 +13,7 @@ ErgoAstra is a family of wireless ergonomic split keyboards built on a fork of [
 
 EAair and EA3 share the EAP4 wireless protocol. They differ in their 2.4 GHz radios and receiver hardware.
 
-[Contributor setup](DEVELOPMENT.md) · [Credits & licenses](CREDITS.md)
+[Documentation](doc/) · [Contributor setup](doc/DEVELOPMENT.md) · [Credits & licenses](doc/CREDITS.md)
 
 ## Features
 
@@ -59,10 +59,10 @@ The hardware directories currently contain descriptions only. PCB design files, 
 
 ## Firmware builds and release status
 
-Follow the [development guide](DEVELOPMENT.md) in the repository for your model. A full build produces separate UF2 application images for the left half, right half and receiver. Hardware compatibility and RF performance require separate testing.
+Follow the [development guide](doc/DEVELOPMENT.md) in the repository for your model. A full build produces separate UF2 application images for the left half, right half and receiver. Hardware compatibility and RF performance require separate testing.
 
 ErgoAstra is under development and has no production release. The public repositories exclude the Studio+ graphical interface, internal test infrastructure, device keys and precompiled firmware. The project is independently maintained and has no official affiliation with ZMK.
 
-Original material in this repository: [MIT](LICENSE). See [credits](CREDITS.md) for upstream boundaries and separate license terms.
+Original material in this repository: [MIT](LICENSE). See [credits](doc/CREDITS.md) for upstream boundaries and separate license terms.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

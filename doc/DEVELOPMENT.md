@@ -7,7 +7,7 @@
 
 > **RF performance:** It has not been verified that radio performance meets the intended requirements. No claims are made about range, latency, throughput or reliability.
 
-[Overview](README.md) · [ZMK changes](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · [Contribution rules](CONTRIBUTING.md)
+[Overview](../README.md) · [ZMK changes](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · [Contribution rules](../CONTRIBUTING.md)
 
 ## Build all three application images
 
