@@ -26,11 +26,13 @@ cd ErgoAstra-EA3
 ./scripts/build.sh
 ```
 
-最后一行会打印输出目录。成功后，同一个 `build/images-*/` 目录下应有 `left.uf2`、`right.uf2` 和 `dongle.uf2`。失败时目录可能残留部分镜像，请仅使用同一次成功构建的完整套件。单独重建时，可向同一脚本传入 `left`、`right` 或 `dongle`。默认目标如下：
+最后一行会打印输出目录。成功后，同一个 `build/images-*/` 目录下应有 `left.uf2`、`right.uf2` 和 `dongle.uf2`。失败时目录可能残留部分镜像，请仅使用同一次成功构建的完整套件。单独重建时，可向同一脚本传入 `left`、`right` 或 `dongle`。默认目标见下表。
+
+`dongle` 目标对应 2.4 GHz USB 接收器（Dongle）。本地构建仅输出应用镜像。[更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md)的整包模式还需要 `firmware.json` 和 `SHA256SUMS`。
 
 | 产品 | 左右半区 | 接收器 |
 |---|---|---|
-| EA3 | nice!nano v2，外置 nRF24L01 | 带屏 ESP32-S3 N16R8，适用于 `0x10000` OTA 分区的 TinyUF2 应用 |
+| EA3 | nice!nano v2，外置 nRF24L01+ | 带屏 ESP32-S3 N16R8，适用于 `0x10000` OTA 分区的 TinyUF2 应用 |
 | EAair | nice!nano v2，Nordic ESB | 无屏 nice!nano v2 |
 
 **保管好套件密钥。** 两款产品分别生成随机密钥，保存在 `~/.local/share/ergoastra/<product>/<kit>/eap4_root.h`。默认套件名为 `ea3_mk1` 和 `eaair_mk1`。第二套 EA3 可在初始化和构建两条命令中都加上 `--kit ea3_mk2`。请安全备份，三端与后续构建均复用同一密钥。不要分享头文件、构建目录或固件镜像。新密钥无法匹配原有设备。

@@ -9,7 +9,7 @@
 
 ## 项目概述
 
-ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发的人体工学无线分体键盘。项目在 ZMK 派生版本的基础上，结合自研 PCB 和固件模块，支持左右半区独立切换连接模式，并可通过接收器配置键位。
+ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发的人体工学无线分体键盘。项目在 ZMK 派生版本的基础上，结合自研 PCB 和固件模块，支持左右半区独立切换连接模式，并可通过 2.4 GHz USB 接收器（Dongle）配置键位。
 
 目前提供 EAair 和 EA3 两套硬件方案。两者共用 EAP4 无线协议，主要区别在于 2.4 GHz 无线芯片和接收器配置。
 
@@ -17,30 +17,31 @@ ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发�
 
 ### 系统架构
 
+每次构建选择一个型号。更新器将对应镜像写入选定的设备；Studio+ 通过独立的配置通道编辑键图。
+
 ```mermaid
 flowchart TB
-    Z["ZMK + Zephyr"] --> A["EA3 · RF24"]
-    Z --> B["EAair · Nordic ESB"]
-    M["共享模块 · EAP4"] --> A
-    M --> B
-    A --> D["每款产品的三端固件"]
-    B --> D
-    U["UF2 · Rust"] -->|更新| D
-    D --> L["左半区"]
-    D --> R["右半区"]
-    D --> C["接收器"]
-    S["Studio+ · Web"] -->|Web Serial| C
+    Z["ZMK + Zephyr"] --> Build["按型号构建"]
+    M["共享模块 · EAP4"] --> Build
+    A["EA3 · RF24"] --> Build
+    B["EAair · Nordic ESB"] --> Build
+    Build -->|每次完整构建| Images["left.uf2 · right.uf2 · dongle.uf2"]
+    Images -->|按目标匹配| U["UF2 更新器 · Rust"]
+    U -->|写入左侧镜像| L["左半区"]
+    U -->|写入右侧镜像| R["右半区"]
+    U -->|写入接收器镜像| D["接收器"]
+    S["Studio+ · Web"] <-->|Web Serial| D
 ```
 
 ## 功能特性
 
 - **分体结构**：左右半区可独立摆放，间距和角度可按使用习惯调整。
-- **三模连接**：两侧各设拨档开关，可分别选择 USB、低功耗蓝牙（BLE）或 2.4 GHz 接收器模式。
+- **三模连接**：两侧各有独立的模式开关，可分别选择 USB 直连、低功耗蓝牙（BLE）或 2.4 GHz 接收器模式。
 - **键位配置**：在 Studio+ 中修改键位绑定和行为参数。
 
 ## 连接拓扑
 
-下表列出左右半区处于同一模式时的连接方式。
+下图和表格展示左右半区选择同一模式时的输入路径。
 
 ```mermaid
 flowchart TB
@@ -65,7 +66,7 @@ flowchart TB
 |---|---|---|
 | USB | 左右半区分别直连主机 | 两个独立的 USB HID 键盘 |
 | BLE | 右半区 → 左半区 → 主机 | 左半区作为蓝牙 HID 键盘 |
-| 2.4 GHz | 左右半区 → EAP4 → 接收器 → 主机 | 接收器作为单个 USB HID 键盘 |
+| 2.4 GHz | 左右半区经 EAP4 → 接收器经 USB HID → 主机 | 接收器作为单个 USB HID 键盘 |
 
 **键图同步路径：** Studio+ → Web Serial → 接收器保存键图 → 无线同步至左右半区。
 

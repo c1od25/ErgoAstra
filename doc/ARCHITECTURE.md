@@ -10,15 +10,15 @@ Start with the component that owns the behavior. Each entry below is a separate 
 | Repository | Entry points and responsibilities |
 |---|---|
 | ErgoAstra | Product notes, development guides and license inventory in `doc/` |
-| ErgoAstra-EA3 | `boards/shields/`, `config/`, `ports/esp32s3/` and `modules/dongle-screen/`: external RF24 halves and display receiver |
-| ErgoAstra-EAair | `boards/shields/` and `config/`: Nordic ESB halves and screenless receiver |
-| ErgoAstra-Modules | `modules/trimode` selects USB, BLE or receiver mode. `air-protocol` handles EAP4 messages; `wireless` connects them to `rf24` or `esb`. |
-| ErgoAstra-Studio-Core | Web editor. `js/device-save.js` compares the live keymap with the draft baseline before writing via client callbacks. |
+| ErgoAstra-EA3 | `boards/shields/`, `config/`, `ports/esp32s3/` and `modules/dongle-screen/`: nRF24L01+ radios on both halves and the ESP32-S3 dongle with display |
+| ErgoAstra-EAair | `boards/shields/` and `config/`: Nordic ESB halves and screenless dongle |
+| ErgoAstra-Modules | `modules/trimode` selects USB, BLE or dongle mode. `air-protocol` handles EAP4 messages; `wireless` connects them to `rf24` or `esb`. |
+| ErgoAstra-Studio-Core | Web editor. For imported keymaps, `js/device-save.js` compares the live keymap with the draft baseline before writing via client callbacks. |
 | ErgoAstra-UF2 | `src/firmware.rs` checks images. `src/transport.rs` handles device operations separately. |
 
 ## Following a change
 
-1. For a missing key in receiver mode, check the product keymap and role, then EAP4 input recovery and the selected backend. Compare both products before changing shared behavior.
+1. For a missing key in dongle mode, check the product keymap and role, then EAP4 input recovery and the selected backend. Compare both products before changing shared behavior.
 2. For a save conflict, start with Studio's baseline and device readback. Follow the RPC schema into firmware if the wire fields change. EAair pins shared EA3 Studio sources in `scripts/ea3.rev`.
 3. For an image mismatch, compare the product identity with the UF2 parser before investigating transport. Never bypass target checks.
 

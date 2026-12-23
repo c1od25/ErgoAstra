@@ -26,11 +26,13 @@ cd ErgoAstra-EA3
 ./scripts/build.sh
 ```
 
-The final line prints the output directory. Expect `left.uf2`, `right.uf2` and `dongle.uf2` together under `build/images-*/`. A failed build can leave partial output. Only use a complete set from a successful run. To rebuild one role, pass `left`, `right` or `dongle` to the same script. The default targets are:
+The final line prints the output directory. Expect `left.uf2`, `right.uf2` and `dongle.uf2` together under `build/images-*/`. A failed build can leave partial output. Only use a complete set from a successful run. To rebuild one role, pass `left`, `right` or `dongle` to the same script. The default targets are listed below.
 
-| Product | Left and right | Receiver |
+The `dongle` target is the 2.4 GHz USB dongle. A local build emits application images only. The [updater](https://github.com/c1od25/ErgoAstra-UF2) requires `firmware.json` and `SHA256SUMS` for package mode.
+
+| Product | Left and right | Dongle |
 |---|---|---|
-| EA3 | nice!nano v2, external nRF24L01 | ESP32-S3 N16R8 with display, TinyUF2 application for the OTA slot at `0x10000` |
+| EA3 | nice!nano v2, external nRF24L01+ | ESP32-S3 N16R8 with display, TinyUF2 application for the OTA slot at `0x10000` |
 | EAair | nice!nano v2, Nordic ESB | nice!nano v2 without display |
 
 **Protect your kit.** Each product has a separate random key under `~/.local/share/ergoastra/<product>/<kit>/eap4_root.h`. The default kits are `ea3_mk1` and `eaair_mk1`. For a second EA3, add `--kit ea3_mk2` to both initialization and build commands. Keep a secure backup. Reuse the same key for all three devices and subsequent builds. Never share headers, build directories or firmware images. A new key will not match existing devices.
