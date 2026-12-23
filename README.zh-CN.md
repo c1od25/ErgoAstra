@@ -9,7 +9,7 @@
 
 ## 项目概述
 
-ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发的人体工学无线分体键盘。项目在 ZMK 派生版本的基础上，结合自研 PCB 和固件模块，实现了左右半区独立切换连接模式、跨半区图层同步和接收器端键位配置。
+ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发的人体工学无线分体键盘。项目在 ZMK 派生版本的基础上，结合自研 PCB 和固件模块，支持左右半区独立切换连接模式，并可通过接收器配置键位。
 
 目前提供 EAair 和 EA3 两套硬件方案。两者共用 EAP4 无线协议，主要区别在于 2.4 GHz 无线芯片和接收器配置。
 
@@ -38,7 +38,14 @@ ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发�
 | [EAair](https://github.com/c1od25/ErgoAstra-EAair/blob/main/README.zh-CN.md) | nice!nano v2（nRF52840） | nRF52840 片上 RADIO，采用 Nordic ESB | nice!nano v2，无屏 |
 | [EA3](https://github.com/c1od25/ErgoAstra-EA3/blob/main/README.zh-CN.md) | nice!nano v2（nRF52840） | 外置 nRF24L01+，采用自研 C 驱动 | ESP32-S3，配备显示屏，界面基于 LVGL |
 
-两款键盘的 PCB 设计文件和外壳三维模型将在各自设计定稿后公开。
+## 产品资料
+
+| 型号 | 电路设计 | 产品文档 | 三维模型 | 二维图纸 | 固件 |
+|---|---|---|---|---|---|
+| EAair | [PCB](EAair/PCB/) | [文档](EAair/docs/) | [STEP](EAair/CAD/STEP/) | [DXF](EAair/CAD/DXF/) | [构建说明](EAair/firmware/) |
+| EA3 | [PCB](EA3/PCB/) | [文档](EA3/docs/) | [STEP](EA3/CAD/STEP/) | [DXF](EA3/CAD/DXF/) | [构建说明](EA3/firmware/) |
+
+硬件资料目录目前仅列出文件用途。PCB 设计文件、外壳模型和二维图纸将在各自设计定稿后公开。
 
 ## 代码仓库
 
@@ -46,7 +53,7 @@ ErgoAstra 是基于 [ZMK](https://github.com/zmkfirmware/zmk) 和 Zephyr 开发�
 |---|---|
 | [ZMK 核心](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.zh-CN.md) · C | 分体角色、矩阵扫描、USB HID 与 Studio RPC |
 | [EA3](https://github.com/c1od25/ErgoAstra-EA3/blob/main/README.zh-CN.md) · [EAair](https://github.com/c1od25/ErgoAstra-EAair/blob/main/README.zh-CN.md) | 板级配置、左右半区键图与接收器 |
-| [固件模块](https://github.com/c1od25/ErgoAstra-Modules/blob/main/README.zh-CN.md) · C | 切换传输方式，在两个半区间同步图层状态 |
+| [固件模块](https://github.com/c1od25/ErgoAstra-Modules/blob/main/README.zh-CN.md) · C | 连接模式管理、EAP4 通信、键位配置同步 |
 | [Studio+ 核心](https://github.com/c1od25/ErgoAstra-Studio-Core/blob/main/README.zh-CN.md) · JavaScript | 写入键图前检测编辑冲突 |
 | [UF2 更新器](https://github.com/c1od25/ErgoAstra-UF2/blob/main/README.zh-CN.md) · Rust | 匹配镜像与设备，重连后核对身份 |
 

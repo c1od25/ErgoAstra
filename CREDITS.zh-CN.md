@@ -22,6 +22,6 @@
 
 ## 独立许可
 
-EA3 使用 [MIT 纯 C 驱动](https://github.com/c1od25/ErgoAstra-Modules/blob/0c1527b46dd901eb88c007246f90139ee9d529cc/modules/rf24/src/nrf24l01_driver.c)，复用现有 SPI/GPIO 接口及项目 ESB 管道配置。使用 nRF24/RF24 v1.6.2 和 GPL-2.0-only 适配层的历史构建仍受原许可约束。仅供本地构建。历史代码能否贡献给上游尚未经认证。
+EA3 使用 [MIT 纯 C 驱动](https://github.com/c1od25/ErgoAstra-Modules/blob/4499e19dccc2a24213a2e7dc5435e9111ff8cd95/modules/rf24/src/nrf24l01_driver.c)，复用现有 SPI/GPIO 接口及项目 ESB 管道配置。使用 nRF24/RF24 v1.6.2 和 GPL-2.0-only 适配层的历史构建仍受原许可约束。仅供本地构建。历史代码能否贡献给上游尚未经认证。
 
 如发现遗漏，请提交来源链接、作者、受影响路径和许可信息，便于核对署名。引用外部项目不代表取得其代码、字体、商标或硬件设计的再授权。

@@ -22,5 +22,5 @@ Thank you to the maintainers, hardware designers and documentation writers behin
 
 ## Separate licensing
 
-EA3 uses the [MIT C driver](https://github.com/c1od25/ErgoAstra-Modules/blob/0c1527b46dd901eb88c007246f90139ee9d529cc/modules/rf24/src/nrf24l01_driver.c) with the existing SPI/GPIO interface and the project's ESB pipe profile. Older builds using nRF24/RF24 v1.6.2 and its GPL-2.0-only adapter retain their original obligations. Build for local use only. Historical work has not been certified for upstream contribution.
+EA3 uses the [MIT C driver](https://github.com/c1od25/ErgoAstra-Modules/blob/4499e19dccc2a24213a2e7dc5435e9111ff8cd95/modules/rf24/src/nrf24l01_driver.c) with the existing SPI/GPIO interface and the project's ESB pipe profile. Older builds using nRF24/RF24 v1.6.2 and its GPL-2.0-only adapter retain their original obligations. Build for local use only. Historical work has not been certified for upstream contribution.
 If a credit is missing, please share the source URL, author, affected path and license. A reference does not grant permission to redistribute third-party code, fonts, trademarks or hardware designs.

@@ -47,7 +47,7 @@ git clone https://github.com/c1od25/ErgoAstra-EAair.git
 git clone --single-branch --branch ergoastra/product https://github.com/c1od25/zmk.git
 git -C zmk switch --detach ba0a116021418f2bb33be05d67c8152706ea2fea
 git clone https://github.com/c1od25/ErgoAstra-Modules.git
-git -C ErgoAstra-Modules switch --detach 0c1527b46dd901eb88c007246f90139ee9d529cc
+git -C ErgoAstra-Modules switch --detach 4499e19dccc2a24213a2e7dc5435e9111ff8cd95
 git clone --depth 1 --branch v4.1.0+zmk-fixes https://github.com/zmkfirmware/zephyr.git
 git -C zephyr rev-parse HEAD
 ```

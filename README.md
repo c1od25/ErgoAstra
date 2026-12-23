@@ -9,7 +9,7 @@
 
 ## Overview
 
-ErgoAstra is a family of wireless ergonomic split keyboards built on a fork of [ZMK](https://github.com/zmkfirmware/zmk) and Zephyr. Custom PCBs and firmware modules support independent mode selection on each half, layer synchronization and receiver-based keymap configuration.
+ErgoAstra is a family of wireless ergonomic split keyboards built on a fork of [ZMK](https://github.com/zmkfirmware/zmk) and Zephyr. Custom PCBs and firmware modules support independent mode selection on each half and receiver-based keymap configuration.
 
 EAair and EA3 share the EAP4 wireless protocol. They differ in their 2.4 GHz radios and receiver hardware.
 
@@ -38,7 +38,14 @@ The following configurations assume both halves use the same mode.
 | [EAair](https://github.com/c1od25/ErgoAstra-EAair) | nice!nano v2 (nRF52840) | On-chip nRF52840 radio with Nordic ESB | nice!nano v2 without a display |
 | [EA3](https://github.com/c1od25/ErgoAstra-EA3) | nice!nano v2 (nRF52840) | External nRF24L01+ with a custom C driver | ESP32-S3 with an LVGL display interface |
 
-PCB design files and 3D enclosure models will be published as each design is finalized.
+## Product files
+
+| Model | Electronics | Documentation | 3D models | 2D drawings | Firmware |
+|---|---|---|---|---|---|
+| EAair | [PCB](EAair/PCB/) | [Docs](EAair/docs/) | [STEP](EAair/CAD/STEP/) | [DXF](EAair/CAD/DXF/) | [Build instructions](EAair/firmware/) |
+| EA3 | [PCB](EA3/PCB/) | [Docs](EA3/docs/) | [STEP](EA3/CAD/STEP/) | [DXF](EA3/CAD/DXF/) | [Build instructions](EA3/firmware/) |
+
+The hardware directories currently contain descriptions only. PCB design files, enclosure models and drawings will be published as each design is finalized.
 
 ## Repositories
 
@@ -46,7 +53,7 @@ PCB design files and 3D enclosure models will be published as each design is fin
 |---|---|
 | [ZMK core](https://github.com/c1od25/zmk/blob/ergoastra/product/ERGOASTRA.md) · C | Split roles, matrix scanning, USB HID and Studio RPC |
 | [EA3](https://github.com/c1od25/ErgoAstra-EA3) · [EAair](https://github.com/c1od25/ErgoAstra-EAair) | Board configurations, keymaps and receivers |
-| [Firmware modules](https://github.com/c1od25/ErgoAstra-Modules) · C | Switch transports and synchronize layer state across halves |
+| [Firmware modules](https://github.com/c1od25/ErgoAstra-Modules) · C | Connection modes, EAP4 communication and keymap synchronization |
 | [Studio+ core](https://github.com/c1od25/ErgoAstra-Studio-Core) · JavaScript | Check for conflicting edits before writing a keymap |
 | [UF2 updater](https://github.com/c1od25/ErgoAstra-UF2) · Rust | Match images to devices and verify identity on reconnect |
 
