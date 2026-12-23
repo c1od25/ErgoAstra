@@ -22,6 +22,6 @@
 
 ## 独立许可
 
-EA3 的 [RF24 适配层](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/wireless/rf24)采用 GPL-2.0-only，独立于 ZMK 派生仓。构建时另行下载 [nRF24/RF24](https://github.com/nRF24/RF24/tree/v1.6.2)。分开下载不能解决链接产物的许可限制，包括 GPL-2.0-only 与 Apache-2.0 的兼容性问题。仅供本地构建，不分发链接后的镜像。历史代码能否贡献给上游尚未经认证。
+EA3 使用 [MIT 纯 C 驱动](https://github.com/c1od25/ErgoAstra-Modules/tree/c2067eff8e0630cd3af93185748dd05181d38abc/modules/rf24/src)，复用现有 SPI/GPIO 接口及项目 ESB 管道配置。使用 nRF24/RF24 v1.6.2 和 GPL-2.0-only 适配层的历史构建仍受原许可约束。仅供本地构建。历史代码能否贡献给上游尚未经认证。
 
 如发现遗漏，请提交来源链接、作者、受影响路径和许可信息，便于核对署名。引用外部项目不代表取得其代码、字体、商标或硬件设计的再授权。

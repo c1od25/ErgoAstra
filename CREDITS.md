@@ -22,5 +22,5 @@ Thank you to the maintainers, hardware designers and documentation writers behin
 
 ## Separate licensing
 
-The EA3 [RF24 adapter](https://github.com/c1od25/ErgoAstra-Modules/tree/main/modules/wireless/rf24) is GPL-2.0-only. The build downloads [nRF24/RF24](https://github.com/nRF24/RF24/tree/v1.6.2) separately. The adapter stays outside the ZMK fork. Downloading it separately does not resolve licensing constraints on linked binaries, including GPL-2.0-only and Apache-2.0 compatibility. Build for local use only. No linked images are distributed. Historical work has not been certified for upstream contribution.
+EA3 uses the [MIT C driver](https://github.com/c1od25/ErgoAstra-Modules/tree/c2067eff8e0630cd3af93185748dd05181d38abc/modules/rf24/src) with the existing SPI/GPIO interface and the project's ESB pipe profile. Older builds using nRF24/RF24 v1.6.2 and its GPL-2.0-only adapter retain their original obligations. Build for local use only. Historical work has not been certified for upstream contribution.
 If a credit is missing, please share the source URL, author, affected path and license. A reference does not grant permission to redistribute third-party code, fonts, trademarks or hardware designs.

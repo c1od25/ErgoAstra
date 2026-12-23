@@ -33,7 +33,7 @@ cd ErgoAstra-EA3
 
 脚本按 `config/west.yml` 拉取指定版本的共享模块。[依赖清单](https://github.com/c1od25/ErgoAstra-Modules/blob/main/scripts/deps.json)独立于下方可选的 west 工作区，固定构建依赖版本。EAair 另用 `scripts/ea3.rev` 固定共用的 Studio 源码。下载完成后在 Docker 内离线编译。缓存不一致时，移走 `build/` 后重新构建，无需再次运行 `--init-key`。每次生成的构建 ID 会变化。
 
-**仅供本地构建。** 脚本只生成应用镜像，不安装引导程序、不配置分区、不重置设置、不刷机。请单独确认板型与引导程序。复用前请查阅[许可限制](CREDITS.zh-CN.md)，尤其注意 EA3 的 RF24 和 EAair 的 Nordic 组件。下文是无需密钥的可选源码检查步骤。
+**仅供本地构建。** 脚本只生成应用镜像，不安装引导程序、不配置分区、不重置设置、不刷机。请单独确认板型与引导程序。复用前请查阅[许可限制](CREDITS.zh-CN.md)，尤其注意 EAair 的 Nordic 组件。下文是无需密钥的可选源码检查步骤。
 
 ## 1. 获取两款键盘的键图
 
@@ -47,7 +47,7 @@ git clone https://github.com/c1od25/ErgoAstra-EAair.git
 git clone --single-branch --branch ergoastra/product https://github.com/c1od25/zmk.git
 git -C zmk switch --detach ba0a116021418f2bb33be05d67c8152706ea2fea
 git clone https://github.com/c1od25/ErgoAstra-Modules.git
-git -C ErgoAstra-Modules switch --detach 81303cbac69f8e95fe3f608b015fe45f2699e223
+git -C ErgoAstra-Modules switch --detach c2067eff8e0630cd3af93185748dd05181d38abc
 git clone --depth 1 --branch v4.1.0+zmk-fixes https://github.com/zmkfirmware/zephyr.git
 git -C zephyr rev-parse HEAD
 ```

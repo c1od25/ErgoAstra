@@ -33,7 +33,7 @@ The final line prints the output directory. Expect `left.uf2`, `right.uf2` and `
 
 The script fetches the module revision from `config/west.yml`. Its [dependency lock](https://github.com/c1od25/ErgoAstra-Modules/blob/main/scripts/deps.json) pins the build dependencies separately from the optional west workspace below. EAair also pins shared Studio sources in `scripts/ea3.rev`. Compilation runs offline in Docker after downloads. To clear an inconsistent cache, move `build/` aside and rebuild without `--init-key`. Generated build IDs vary.
 
-**Local builds only.** These are application images. They do not install a bootloader, provision partitions, reset settings or flash devices. Confirm the board and bootloader independently. Review [license restrictions](CREDITS.md) before reuse, especially RF24 on EA3 and Nordic components on EAair. The next sections describe optional source inspection without keys.
+**Local builds only.** These are application images. They do not install a bootloader, provision partitions, reset settings or flash devices. Confirm the board and bootloader independently. Review [license restrictions](CREDITS.md) before reuse, especially Nordic components on EAair. The next sections describe optional source inspection without keys.
 
 ## 1. Open both keymaps
 
@@ -47,7 +47,7 @@ git clone https://github.com/c1od25/ErgoAstra-EAair.git
 git clone --single-branch --branch ergoastra/product https://github.com/c1od25/zmk.git
 git -C zmk switch --detach ba0a116021418f2bb33be05d67c8152706ea2fea
 git clone https://github.com/c1od25/ErgoAstra-Modules.git
-git -C ErgoAstra-Modules switch --detach 81303cbac69f8e95fe3f608b015fe45f2699e223
+git -C ErgoAstra-Modules switch --detach c2067eff8e0630cd3af93185748dd05181d38abc
 git clone --depth 1 --branch v4.1.0+zmk-fixes https://github.com/zmkfirmware/zephyr.git
 git -C zephyr rev-parse HEAD
 ```
