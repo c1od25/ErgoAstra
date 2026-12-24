@@ -53,7 +53,7 @@ git clone https://github.com/c1od25/ErgoAstra-EAair.git
 git clone --single-branch --branch ergoastra/product https://github.com/c1od25/zmk.git
 git -C zmk switch --detach ba0a116021418f2bb33be05d67c8152706ea2fea
 git clone https://github.com/c1od25/ErgoAstra-Modules.git
-git -C ErgoAstra-Modules switch --detach 62b7b077912a0f299855a4df2b667aa59f2e9c3b
+git -C ErgoAstra-Modules switch --detach eddff421908c9194064087094c6c8a1deec0966d
 git clone --depth 1 --branch v4.1.0+zmk-fixes https://github.com/zmkfirmware/zephyr.git
 git -C zephyr rev-parse HEAD
 ```
@@ -71,8 +71,8 @@ expand_keymap() {
     -Izmk/app/dts -Izmk/app/include -Izephyr/include \
     -I"$studio/dts" -I"$studio/include" "$1" -o "$2"
 }
-expand_keymap ErgoAstra-EA3/boards/shields/ea3_rf24_v1/ea3_rf24_v1.keymap ea3.dts
-expand_keymap ErgoAstra-EAair/boards/shields/ergoastra_v1_ble/ergoastra_v1_ble.keymap eaair.dts
+expand_keymap ErgoAstra-EA3/boards/shields/ergoastra_ea3/ergoastra_ea3.keymap ea3.dts
+expand_keymap ErgoAstra-EAair/boards/shields/ergoastra_eaair/ergoastra_eaair.keymap eaair.dts
 grep -H 'bindings =' ea3.dts eaair.dts | cut -c1-72 | head
 ```
 
